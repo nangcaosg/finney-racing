@@ -42,6 +42,7 @@ try {
   const tap = (name) => page.getByRole("button", { name, exact: true }).tap();
   await tap("10 phút");
   await tap("Bỏ qua");
+  await tap("2–3 tuổi");
   await page.waitForFunction(() => window.musicNotes > 1);
 
   const shot = async (name) => {

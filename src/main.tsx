@@ -8,8 +8,8 @@ import { createScene, reward } from "./engine";
 import { forkFor, fullEnergy, type Difficulty } from "./engine/rules";
 import type { RaceStatus } from "./engine/juice";
 import "./challenge.css";
-import { packs } from "./data/topics";
-import { save, practice, savedDifficulty } from "./db";
+import { ageBands, packs, topicsForAge, type AgeLevel } from "./data/topics";
+import { save, practice, savedDifficulty, savedAge } from "./db";
 import { listen, match, prepareMic } from "./speech";
 import { Mommy, Walkthrough, Exit } from "./components";
 import "./style.css";
@@ -22,6 +22,18 @@ import { Victory } from "./components/Victory";
 import "./finish.css";
 function Racing() {
   const [minutes, setMinutes] = useState(15);
+  const [age, setAge] = useState<AgeLevel | null>(null);
+  const ageChosen = useRef(false);
+  useEffect(() => {
+    void savedAge().then((level) => {
+      if (!ageChosen.current) setAge(level);
+    });
+  }, []);
+  function chooseAge(level: AgeLevel) {
+    ageChosen.current = true;
+    setAge(level);
+    void save("settings", { id: "age", level });
+  }
   const sessionStart = useRef(0);
   function chooseMinutes(n: number) {
     setMinutes(n);
@@ -82,26 +94,9 @@ function Racing() {
     [sound, setSound] = useState(true),
     [picked, pick] = useState(-1),
     [offset, shuffle] = useState(0);
-  const names = [
-    "Food",
-    "Fruit & veg",
-    "Drinks",
-    "Animals",
-    "Family",
-    "Colors",
-    "Home",
-    "Nature",
-    "Body",
-    "Clothes",
-    "Travel",
-    "Play",
-    "Numbers",
-    "School",
-    "My day",
-    "People",
-    "Words",
-  ];
-  const pack = packs[topic];
+  const availableTopics = topicsForAge(age ?? 1);
+  const pack =
+    availableTopics.find((item) => item.index === topic) ?? availableTopics[0];
   const deck = pack.words.map((w) => ({ ...w, packId: pack.id }));
   const fork = forkFor(round, difficulty === "challenge");
   function begin() {
@@ -390,16 +385,19 @@ function Racing() {
               ref={(el) => {
                 if (el && !el.dataset.ready) {
                   el.dataset.ready = "1";
-                  el.scrollLeft = ((topic - 1) * el.clientWidth) / 3;
+                  el.scrollLeft =
+                    (Math.max(0, availableTopics.indexOf(pack) - 1) *
+                      el.clientWidth) /
+                    3;
                 }
               }}
             >
-              {packs.map((p, i) => (
+              {availableTopics.map((p) => (
                 <button
-                  key={i}
-                  aria-pressed={i === topic}
+                  key={p.id}
+                  aria-pressed={p.id === pack.id}
                   onClick={(e) => {
-                    select(i);
+                    select(p.index);
                     e.currentTarget.scrollIntoView({
                       behavior: "smooth",
                       inline: "center",
@@ -408,7 +406,7 @@ function Racing() {
                   }}
                 >
                   <img src={p.words[0].img} />
-                  {names[i]}
+                  {p.name}
                 </button>
               ))}
             </div>
@@ -568,6 +566,8 @@ function Racing() {
                 choose={chooseMinutes}
                 difficulty={difficulty}
                 setDifficulty={chooseDifficulty}
+                age={age}
+                chooseAge={chooseAge}
               />
             ) : modal === "exit" ? (
               <Exit
@@ -620,10 +620,38 @@ function Racing() {
                   <button className="secondary" onClick={() => open("parents")}>
                     Dành cho ba mẹ
                   </button>
+                  <a
+                    className="privacy-link"
+                    href="/privacy.html"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Chính sách quyền riêng tư
+                  </a>
                 </div>
               </>
             ) : page === "intro" ? (
-              <Walkthrough play={() => show("home")} />
+              <Walkthrough play={() => show(age ? "home" : "age")} />
+            ) : page === "age" ? (
+              <>
+                <img src="/finney/mommy_portrait.webp" alt="" />
+                <h1>Chọn độ tuổi của bé</h1>
+                <p>
+                  Ba mẹ chọn để game hiện từ vựng phù hợp. Có thể đổi trong Góc
+                  phụ huynh.
+                </p>
+                {ageBands.map(({ level, label }) => (
+                  <button
+                    key={level}
+                    onClick={() => {
+                      chooseAge(level);
+                      show("home");
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </>
             ) : (
               <>
                 <h1>Đến giờ nghỉ mắt!</h1>

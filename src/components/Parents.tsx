@@ -1,8 +1,12 @@
+import { FamilyPanels } from "./FamilyPanels";
+import type { AgeLevel } from "../data/topics";
 import type { Difficulty } from "../engine/rules";
 import { useEffect, useState } from "react";
 import { weeklyCount } from "../db";
 type Props = {
   close: () => void;
+  age: AgeLevel | null;
+  chooseAge: (level: AgeLevel) => void;
   voice: boolean;
   mode: (v: boolean) => Promise<boolean>;
   micMessage: string;
@@ -61,6 +65,8 @@ export function Parents(p: Props) {
 }
 function Hub({
   close,
+  age,
+  chooseAge,
   voice,
   micMessage,
   micBusy,
@@ -79,7 +85,7 @@ function Hub({
   return (
     <div className="hub">
       <div className="hubtop">
-        <h1>Parent Hub</h1>
+        <h1>Góc phụ huynh</h1>
         <button onClick={close}>Đóng ×</button>
       </div>
       <div className="hubgrid">
@@ -149,6 +155,7 @@ function Hub({
             <b>{count ?? "–"}</b> Weekly Words
             <p>Từ khác nhau đã luyện trong 7 ngày qua</p>
           </div>
+          <FamilyPanels age={age} chooseAge={chooseAge} />
           <div className="promo">
             <img src="/finney/mommy_portrait.webp" />
             <h2>CocaLingo</h2>

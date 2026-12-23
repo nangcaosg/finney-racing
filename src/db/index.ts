@@ -67,3 +67,33 @@ export async function savedDifficulty(): Promise<"explore" | "challenge"> {
     return "explore";
   }
 }
+
+import type { AgeLevel } from "../data/topics";
+
+export async function savedAge(): Promise<AgeLevel | null> {
+  try {
+    const row = await (await db).get("settings", "age");
+    return row?.level === 1 || row?.level === 2 || row?.level === 3
+      ? row.level
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+const familyStores = ["settings", "word_mastery", "race_sessions"] as const;
+
+export async function familyData() {
+  const tx = (await db).transaction(familyStores);
+  const [settings, words, races] = await Promise.all(
+    familyStores.map((store) => tx.objectStore(store).getAll()),
+  );
+  await tx.done;
+  return { settings, words, races };
+}
+
+export async function resetFamilyData() {
+  const tx = (await db).transaction(familyStores, "readwrite");
+  await Promise.all(familyStores.map((store) => tx.objectStore(store).clear()));
+  await tx.done;
+}

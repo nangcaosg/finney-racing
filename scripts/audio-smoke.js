@@ -45,6 +45,7 @@ try {
     page.getByRole("button", { name, exact: true }).click();
   await click("10 phút");
   await click("Bỏ qua");
+  await click("2–3 tuổi");
   await click("▶ PLAY!");
   await page.waitForFunction(() => window.notes > 1);
   await click("☝ TAP → MIC");

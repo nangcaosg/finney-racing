@@ -17,6 +17,7 @@ try {
   const button = (name) => page.getByRole("button", { name, exact: true });
   await button("10 phút").click();
   await button("Bỏ qua").click();
+  await button("2–3 tuổi").click();
   await button("Explore Mode").click();
   assert.equal(await button("Challenge Mode").count(), 0);
   const sum = (await page.locator(".sum").innerText())
