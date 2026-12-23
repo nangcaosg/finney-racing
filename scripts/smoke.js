@@ -2,6 +2,16 @@ import { chromium } from "playwright-core";
 import { preview } from "vite";
 import assert from "node:assert/strict";
 const server = await preview({
+  plugins: [{
+    name: "redirect-index-like-cloudflare",
+    configurePreviewServer(server) {
+      server.middlewares.use((request, response, next) => {
+        if (request.url !== "/index.html") return next();
+        response.writeHead(307, { Location: "/" });
+        response.end();
+      });
+    },
+  }],
   preview: { host: "localhost", port: 4173, strictPort: true },
 });
 const browser = await chromium.launch({
@@ -16,6 +26,7 @@ try {
   page.setDefaultTimeout(10000);
   const pageErrors = [];
   page.on("pageerror", (error) => pageErrors.push(error));
+  assert.equal((await page.request.get("http://localhost:4173/index.html", { maxRedirects: 0 })).status(), 307);
   await page.goto("http://localhost:4173");
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
   await page.context().setOffline(true);
