@@ -1,0 +1,1030 @@
+{
+  "apple": {
+    "aliases": [
+      "aple"
+    ],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "banana": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "milk": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "bread": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "rice": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "cake": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "cat": {
+    "aliases": [
+      "kat",
+      "cut",
+      "at"
+    ],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "dog": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "duck": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "rabbit": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "elephant": {
+    "aliases": [],
+    "syllableCount": 3,
+    "difficulty": "medium"
+  },
+  "frog": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "mom": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "dad": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "baby": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "grandma": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "grandpa": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "family": {
+    "aliases": [],
+    "syllableCount": 3,
+    "difficulty": "medium"
+  },
+  "red": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "blue": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "yellow": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "green": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "purple": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "rainbow": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "bed": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "chair": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "book": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "cup": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "lamp": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "ball": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "sun": {
+    "aliases": [
+      "son"
+    ],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "moon": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "star": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "tree": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "flower": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "rain": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "head": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "eye": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "nose": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "hand": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "foot": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "mouth": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "shirt": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "hat": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "shoe": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "socks": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "dress": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "jacket": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "car": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "bus": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "train": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "plane": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "boat": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "bike": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "ear": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "hair": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "teeth": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "finger": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "arm": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "orange_fruit": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "grape": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "mango": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "watermelon": {
+    "aliases": [],
+    "syllableCount": 3,
+    "difficulty": "medium"
+  },
+  "pineapple": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "strawberry": {
+    "aliases": [],
+    "syllableCount": 3,
+    "difficulty": "medium"
+  },
+  "carrot": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "tomato": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "potato": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "corn": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "cabbage": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "onion": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "water": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "juice": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "tea": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "lemonade": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "soda": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "hot_chocolate": {
+    "aliases": [],
+    "syllableCount": 3,
+    "difficulty": "medium"
+  },
+  "teddy_bear": {
+    "aliases": [],
+    "syllableCount": 3,
+    "difficulty": "medium"
+  },
+  "doll": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "kite": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "puzzle": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "drum": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "blocks": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "circle": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "square": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "triangle": {
+    "aliases": [],
+    "syllableCount": 3,
+    "difficulty": "medium"
+  },
+  "star_shape": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "heart_shape": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "oval": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "one": {
+    "aliases": [
+      "won"
+    ],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "two": {
+    "aliases": [
+      "too",
+      "to"
+    ],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "three": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "four": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "five": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "six": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "happy": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "sad": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "angry": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "sleepy": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "hungry": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "surprised": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "school_bag": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "pencil": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "eraser": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "crayon": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "notebook": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "teacher": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "fish": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "whale": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "dolphin": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "turtle": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "octopus": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "crab": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "piano": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "guitar": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "violin": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "bell": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "microphone": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "xylophone": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "run": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "jump": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "sleep": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "eat": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "swim": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "dance": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "wake_up": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "brush_teeth": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "wash_hands": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "take_bath": {
+    "aliases": [],
+    "syllableCount": 3,
+    "difficulty": "medium"
+  },
+  "put_away_toys": {
+    "aliases": [],
+    "syllableCount": 3,
+    "difficulty": "medium"
+  },
+  "goodnight": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "lion": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "tiger": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "monkey": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "giraffe": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "panda": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "cow": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "cloud": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "wind": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "snow": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "lightning": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "umbrella": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "snowman": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "doctor": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "firefighter": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "police": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "chef": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "pilot": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "astronaut": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "butterfly": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "bee": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "ladybug": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "ant": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "snail": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "caterpillar": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "hello": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "goodbye": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "thank_you": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "please": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "good_morning": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "how_are_you": {
+    "aliases": [],
+    "syllableCount": 3,
+    "difficulty": "medium"
+  },
+  "stand_up": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "sit_down": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "look": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "listen": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "come_here": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  },
+  "stop": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "football": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "basketball": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "tennis": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "skipping": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "cycling": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "volleyball": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "drawing": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "singing": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "painting": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "cooking": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "reading": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "gardening": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "shop": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "park": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "hospital": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "library": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "market": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "zoo": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "morning": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "afternoon": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "evening": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "night": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "today": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "tomorrow": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "big": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "small": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "hot": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "cold": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "fast": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "slow": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "in": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "on": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "under": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "behind": {
+    "aliases": [],
+    "syllableCount": 1,
+    "difficulty": "easy"
+  },
+  "in_front_of": {
+    "aliases": [],
+    "syllableCount": 3,
+    "difficulty": "medium"
+  },
+  "next_to": {
+    "aliases": [],
+    "syllableCount": 2,
+    "difficulty": "medium"
+  }
+}
