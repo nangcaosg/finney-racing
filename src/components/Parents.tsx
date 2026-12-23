@@ -1,3 +1,4 @@
+import type { Difficulty } from "../engine/rules";
 import { useEffect, useState } from "react";
 import { weeklyCount } from "../db";
 type Props = {
@@ -6,6 +7,8 @@ type Props = {
   mode: (v: boolean) => void;
   minutes: number;
   choose: (n: number) => void;
+  difficulty: Difficulty;
+  setDifficulty: (mode: Difficulty) => void;
 };
 export function Parents(p: Props) {
   const [[a, b]] = useState(() => [
@@ -54,7 +57,15 @@ export function Parents(p: Props) {
     </div>
   );
 }
-function Hub({ close, voice, mode, minutes, choose }: Props) {
+function Hub({
+  close,
+  voice,
+  mode,
+  minutes,
+  choose,
+  difficulty,
+  setDifficulty,
+}: Props) {
   const [count, set] = useState<number | null>(null),
     [info, toggle] = useState(false),
     [consent, explain] = useState(false);
@@ -111,6 +122,24 @@ function Hub({ close, voice, mode, minutes, choose }: Props) {
           )}
         </div>
         <div>
+          <h2>Game mode</h2>
+          <button
+            aria-pressed={difficulty === "explore"}
+            onClick={() => setDifficulty("explore")}
+          >
+            Explore Mode
+          </button>
+          <button
+            aria-pressed={difficulty === "challenge"}
+            onClick={() => setDifficulty("challenge")}
+          >
+            Challenge Mode
+          </button>
+          <p>
+            {difficulty === "explore"
+              ? "Ages 2–4 · Gentle bumps, no early end."
+              : "Ages 5–8 · Three hearts and word forks."}
+          </p>
           <div className="weekly">
             <b>{count ?? "–"}</b> Weekly Words
             <p>Từ khác nhau đã luyện trong 7 ngày qua</p>

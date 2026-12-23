@@ -1,0 +1,247 @@
+main .difficulty {
+  min-height: 30px;
+  margin: 0.15rem 0;
+  padding: 0.15rem 0.8rem;
+  background: #e2f4ff;
+  color: #305080;
+  font:
+    700 clamp(12px, 2.5dvh, 17px) Baloo,
+    sans-serif;
+}
+main[data-page="race"] #track {
+  isolation: isolate;
+}
+#track::before,
+#track::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+#track::after {
+  background: radial-gradient(
+    ellipse,
+    transparent 45%,
+    var(--power-color, transparent) 100%
+  );
+  z-index: 2;
+}
+#track canvas {
+  position: relative;
+}
+#track[data-power="magnet"] {
+  --power-color: #b150eb75;
+}
+#track[data-power="rocket"] {
+  --power-color: #ffaf366e;
+}
+#track[data-shield="true"] .kart::before {
+  inset: -13% -8% -12%;
+  border: 3px solid #f1fcff;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 35% 20%,
+    #fff8,
+    #c6fbf51a 48%,
+    #ba97f458 100%
+  );
+  box-shadow:
+    0 0 12px #9bf5ff,
+    inset 0 0 12px #ffeea9;
+}
+#track[data-blink="true"] .kart {
+  opacity: 0.52;
+}
+#track .kart {
+  bottom: auto;
+}
+#track .track-item,
+#track .curve-warning {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  width: clamp(42px, 10vw, 84px);
+  aspect-ratio: 1;
+  border-radius: 35%;
+  background: #fef8fff0;
+  border: 3px solid #fff;
+  box-shadow: 0 5px #6d83ad65;
+  font-size: clamp(24px, 5vw, 53px);
+}
+#track [hidden] {
+  display: none;
+}
+#track .barrier {
+  background: repeating-linear-gradient(
+    124deg,
+    #ffd0e5 0 12px,
+    #ffefab 12px 24px
+  );
+}
+#track .jelly {
+  background: #f5addd;
+  border-radius: 52%;
+  aspect-ratio: 2;
+}
+#track .curve-warning {
+  background: #ffeaa8;
+  color: #623776;
+  font:
+    900 clamp(22px, 4vw, 48px) Baloo,
+    sans-serif;
+  animation: chevron-glow 1.5s ease-in-out infinite alternate;
+}
+@keyframes chevron-glow {
+  to {
+    box-shadow: 0 0 16px 4px #fff3d1;
+  }
+}
+.fx.splash {
+  background: #ef91d9;
+  width: 10px;
+  height: 6px;
+  border-radius: 60%;
+}
+.fx.drift {
+  background: #e8dfff;
+  width: 13px;
+  height: 4px;
+  box-shadow: 0 0 10px #bc81fc;
+  border-radius: 60%;
+}
+main[data-page="race"] .gates:has(button) {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+  animation: none;
+  pointer-events: none;
+}
+main[data-page="race"] .gates button {
+  position: absolute;
+  left: var(--lane-x);
+  top: var(--gate-y, 51%);
+  width: var(--gate-width, 20%);
+  height: clamp(65px, 25dvh, 160px);
+  padding: 0.3em;
+  margin: 0;
+  transform: translate(-50%, -94%);
+  pointer-events: auto;
+  overflow-wrap: anywhere;
+}
+.gates button:nth-child(1) {
+  --lane-x: var(--gate-0, 24%);
+}
+.gates button:nth-child(2) {
+  --lane-x: var(--gate-1, 50%);
+}
+.gates button:nth-child(3) {
+  --lane-x: var(--gate-2, 76%);
+}
+.gates button small {
+  display: block;
+  font-size: clamp(10px, 1.8dvh, 16px);
+  font-weight: 800;
+}
+.gates button[data-hazard],
+.zones button[data-hazard] {
+  color: #49234d;
+  border-color: #9b4580;
+  background: repeating-linear-gradient(
+    125deg,
+    #fff4b9 0 15px,
+    #f8bfcd 15px 30px
+  );
+}
+.gates button[data-target],
+.zones button[data-target] {
+  border-color: #31916d;
+  background: #eaffdf;
+  color: #174b45;
+}
+.gates button.highlighted {
+  outline: 3px solid #f8b540;
+}
+.race-status {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  top: 16%;
+  left: 2%;
+  right: 2%;
+  display: flex;
+  gap: 0.3em;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  font:
+    800 clamp(11px, 2.6dvh, 19px) Baloo,
+    sans-serif;
+}
+.race-status > span {
+  padding: 0.15em 0.55em;
+  color: #3e325b;
+  background: #fff9edf5;
+  border-radius: 0.8em;
+  border: 1px solid white;
+}
+.race-status .energy {
+  color: #a42965;
+  letter-spacing: 0.15em;
+}
+@media (orientation: portrait) {
+  .race-status {
+    top: 14%;
+  }
+  main[data-page="race"] .gates button {
+    min-height: 70px;
+    height: 13dvh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #track .curve-warning {
+    animation: none;
+  }
+  #track[data-blink="true"] .kart {
+    opacity: 1;
+  }
+}
+
+#track::before {
+  background:
+    radial-gradient(circle at 18% 13%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 43% 8%, #fff 0 1.5px, transparent 3px),
+    radial-gradient(circle at 74% 18%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 89% 6%, #fff6bb 0 2px, transparent 3px),
+    linear-gradient(#303c78, #ad91c1 24%, transparent 57%);
+  opacity: var(--twilight, 0);
+  z-index: -1;
+}
+#track {
+  background: linear-gradient(
+    rgb(242 166 203 / var(--sunset, 0)),
+    transparent 55%
+  );
+}
+#track .track-item.world-obstacle {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  font-size: clamp(16px, 3vw, 27px);
+  aspect-ratio: 2;
+}
+
+main[data-page="race"] .gates button {
+  font-size: clamp(12px, 3.1dvh, 20px);
+  letter-spacing: 0;
+  line-height: 1.05;
+  text-shadow: none;
+}
+main[data-page="race"] .gates button::after {
+  display: none;
+}
+main[data-page="race"] .gates button img {
+  height: 46%;
+}

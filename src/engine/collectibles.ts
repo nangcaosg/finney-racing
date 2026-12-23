@@ -1,6 +1,15 @@
 import * as T from "three";
 export type Item = {
-  kind: "star" | "gift" | "cloud";
+  kind:
+    | "star"
+    | "gift"
+    | "cloud"
+    | "jelly"
+    | "barrier"
+    | "magnet"
+    | "shield"
+    | "rocket"
+    | "heart";
   lane: number;
   at: number;
   offset: number;
@@ -20,16 +29,25 @@ export function layout(
     offset: 0.23 * Math.sin((Math.PI * i) / (count - 1)),
     used: false,
   }));
-  if (random() < 0.32)
+  if (round <= 1 && random() < 0.32)
     items.push({ kind: "gift", lane, at: 2.77, offset: 0, used: false });
-  if (round % 2 === 1)
+  if (round > 0)
     items.push({
-      kind: "cloud",
-      lane: start,
+      kind: round % 3 === 1 ? "cloud" : round % 3 === 2 ? "barrier" : "jelly",
+      lane: round % 2 ? start : (start + 1) % 3,
       at: 1.69,
       offset: 0,
       used: false,
     });
+  if (round >= 2 && round <= 6) {
+    const kind =
+      round === 6
+        ? random() < 0.42
+          ? "heart"
+          : "shield"
+        : (["magnet", "shield", "rocket", "magnet"] as const)[round - 2];
+    items.push({ kind, lane, at: 2.88, offset: 0, used: false });
+  }
   return items;
 }
 export function starGeometry() {
@@ -74,6 +92,7 @@ export function starPool() {
   let count = 0;
   return {
     put(x: number, y: number, size: number, angle: number) {
+      if (count >= mesh.instanceMatrix.count) return;
       obj.position.set(x, 1 - y, 0);
       obj.rotation.set(0.14, angle, 0.13 * Math.sin(angle));
       obj.scale.setScalar(size);

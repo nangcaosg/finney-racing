@@ -5,8 +5,11 @@ import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "@capacitor/app";
 import { createScene, reward } from "./engine";
+import { forkFor, fullEnergy, type Difficulty } from "./engine/rules";
+import type { RaceStatus } from "./engine/juice";
+import "./challenge.css";
 import { packs } from "./data/topics";
-import { save, practice } from "./db";
+import { save, practice, savedDifficulty } from "./db";
 import { listen, match } from "./speech";
 import { Mommy, Walkthrough, Exit } from "./components";
 import "./style.css";
@@ -27,6 +30,31 @@ function Racing() {
   }
   const [music] = useState(soundEngine);
   const [between, segment] = useState(false);
+  const [difficulty, setDifficulty] = useState<Difficulty>("explore");
+  const difficultyChanged = useRef(false);
+  useEffect(() => {
+    let mounted = true;
+    void savedDifficulty().then((mode) => {
+      if (mounted && !difficultyChanged.current) setDifficulty(mode);
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+  function chooseDifficulty(mode: Difficulty) {
+    difficultyChanged.current = true;
+    setDifficulty(mode);
+    void save("settings", { id: "difficulty", mode });
+  }
+  const [raceStatus, setRaceStatus] = useState<RaceStatus>({
+    energy: fullEnergy,
+    best: 0,
+    streak: 0,
+    shield: false,
+    magnet: 0,
+    rocket: 0,
+  });
+  const runId = useRef("");
   const earned = useRef(0);
   const [page, show] = useState("timer"),
     [modal, open] = useState(""),
@@ -37,7 +65,11 @@ function Racing() {
     [stars, score] = useState(0),
     [round, next] = useState(0),
     [speed, turbo] = useState(1);
-  const [feedback, say] = useState<{ label: string; lane: number; answered: boolean } | null>(null),
+  const [feedback, say] = useState<{
+      label: string;
+      lane: number;
+      answered: boolean;
+    } | null>(null),
     [notice, note] = useState(""),
     [, draw3d] = useState(true);
   const host = useRef<HTMLDivElement>(null),
@@ -71,8 +103,11 @@ function Racing() {
   ];
   const pack = packs[topic];
   const deck = pack.words.map((w) => ({ ...w, packId: pack.id }));
+  const fork = forkFor(round, difficulty === "challenge");
   function begin() {
-    scene.current?.fx.clear();
+    scene.current?.reset(difficulty);
+    runId.current = String(performance.timeOrigin + performance.now());
+    note("");
     segment(false);
     earned.current = 0;
     next(0);
@@ -93,6 +128,7 @@ function Racing() {
   }, [sound, hidden, modal, page]);
   useEffect(() => {
     if (page === "done") music.effect("win");
+    if (page === "pit") music.effect("pit");
   }, [page]);
   const audioButton = (
     <button aria-label="Âm thanh" onClick={() => setSound(!sound)}>
@@ -104,10 +140,23 @@ function Racing() {
   );
   useEffect(() => {
     try {
-      scene.current = createScene(host.current!, turbo, music, (n) => {
-        earned.current += n;
-        score(earned.current);
-      });
+      scene.current = createScene(
+        host.current!,
+        turbo,
+        music,
+        (n) => {
+          earned.current += n;
+          score(earned.current);
+        },
+        (value, pit) => {
+          setRaceStatus(value);
+          if (pit) {
+            say(null);
+            segment(false);
+            show("pit");
+          }
+        },
+      );
     } catch {
       draw3d(false);
       note("Chạm vào thẻ để chơi");
@@ -145,6 +194,9 @@ function Racing() {
     scene.current?.pause(!playing);
   }, [playing]);
   useEffect(() => {
+    if (page === "race" && !between) scene.current?.gate(round);
+  }, [round, page, between]);
+  useEffect(() => {
     if (!playing || feedback || between) return;
     locked.current = false;
     start.current = performance.now();
@@ -152,21 +204,32 @@ function Racing() {
     function choose(i: number | null) {
       if (locked.current || Date.now() >= end) return;
       locked.current = true;
-      pick(i ?? -1);
-      const lane = i ?? 1,
-        w = gate[lane];
-      const r =
-        i === null
-          ? { speed: 0.8, stars: 0, label: "Cùng đọc nhé" }
-          : reward((performance.now() - start.current) / 1000);
+      const correct = i !== null && (!fork || i === fork.target);
+      const lane = i ?? fork?.target ?? 1;
+      const wordLane = fork?.target ?? lane;
+      const w = gate[wordLane];
+      const hit = fork?.hazard === i ? scene.current?.fx.hitFork() : undefined;
+      const multiplier = scene.current?.fx.answer(correct) ?? 1;
+      if (hit === "pit") {
+        void practice(w.id, w.packId, false);
+        return;
+      }
+      pick(correct ? lane : -1);
+      const r = correct
+        ? reward((performance.now() - start.current) / 1000)
+        : {
+            speed: hit === "ignored" || hit === "shield" ? 1 : 0.8,
+            stars: 0,
+            label: "Cùng đọc nhé",
+          };
       scene.current?.steer(lane, r.speed);
-      if (i !== null) scene.current?.fx.match(lane, r.speed);
-      earned.current += r.stars;
+      if (correct) scene.current?.fx.match(lane, r.speed);
+      earned.current += r.stars * multiplier;
       score(earned.current);
-      say({ label: r.label, lane, answered: i !== null });
-      void practice(w.id, w.packId, i !== null);
+      say({ label: r.label, lane: wordLane, answered: correct });
+      void practice(w.id, w.packId, correct);
       void save("race_sessions", {
-        id: String(end),
+        id: runId.current,
         createdAt: Date.now(),
         packId: w.packId,
         stars: earned.current,
@@ -215,12 +278,12 @@ function Racing() {
         pick(-1);
         if (round === 7) show("done");
         else if (scene.current) {
-          const lane = picked < 0 ? 1 : picked;
+          const lane = Number(host.current?.dataset.lane ?? feedback.lane);
           segment(true);
           scene.current.steer(lane, 1);
           scene.current.fx.start(round, lane, () => {
             void save("race_sessions", {
-              id: String(end),
+              id: runId.current,
               createdAt: Date.now(),
               packId: pack.id,
               stars: earned.current,
@@ -242,6 +305,19 @@ function Racing() {
       clearTimeout(timer);
     };
   }, [feedback, playing]);
+  useEffect(() => {
+    if (page !== "pit") return;
+    void save("race_sessions", {
+      id: runId.current,
+      createdAt: Date.now(),
+      packId: pack.id,
+      stars: earned.current,
+      controlMode: voice ? "voice" : "tap",
+      rounds: round + 1,
+      result: "pit",
+      bestStreak: raceStatus.best,
+    });
+  }, [page]);
   const close = () => open("");
   return (
     <main
@@ -271,6 +347,9 @@ function Racing() {
           <img className="friend" src="/buddy.svg" />
           <div className="topics">
             <h1>SELECT A TOPIC</h1>
+            <button className="difficulty" onClick={() => open("parents")}>
+              {difficulty === "explore" ? "Explore Mode" : "Challenge Mode"}
+            </button>
             <div
               className="rail"
               ref={(el) => {
@@ -306,6 +385,32 @@ function Racing() {
       )}
       {page === "race" && (
         <section inert={!!modal}>
+          <div className="race-status">
+            {difficulty === "challenge" && (
+              <span
+                className="energy"
+                role="status"
+                aria-label={"Energy " + raceStatus.energy + " of 3"}
+              >
+                <span aria-hidden="true">
+                  {"♥".repeat(raceStatus.energy) +
+                    "♡".repeat(fullEnergy - raceStatus.energy)}
+                </span>
+              </span>
+            )}
+            {raceStatus.magnet > 0 && (
+              <span>🧲 Magnet {raceStatus.magnet}s</span>
+            )}
+            {raceStatus.shield && <span>🛡️ Shield</span>}
+            {raceStatus.rocket > 0 && (
+              <span>🚀 Rocket {raceStatus.rocket}s</span>
+            )}
+            {fork && !between && !feedback && (
+              <span>
+                Say or tap: <strong>{gate[fork.target].en}</strong>
+              </span>
+            )}
+          </div>
           <header>
             <button className={picked >= 0 ? "ok" : ""} onClick={toggle}>
               {picked >= 0
@@ -331,12 +436,15 @@ function Racing() {
               gate={gate}
               choose={(i) => tap.current(i)}
               highlighted={feedback?.lane ?? -1}
+              fork={fork}
             />
           )}
           <div className={between ? "zones free" : "zones"}>
             {gate.map((w, i) => (
               <button
                 key={w.id}
+                data-hazard={(!between && fork?.hazard === i) || undefined}
+                data-target={(!between && fork?.target === i) || undefined}
                 disabled={!!feedback}
                 onClick={() =>
                   between ? scene.current?.steer(i, 1) : tap.current(i)
@@ -351,7 +459,9 @@ function Racing() {
               <span>{feedback.label}</span>
               <strong lang="en">{gate[feedback.lane].en}</strong>
             </output>
-          ) : notice && <output>{notice}</output>}
+          ) : (
+            notice && <output>{notice}</output>
+          )}
         </section>
       )}
       {page === "done" && <Victory />}
@@ -385,6 +495,18 @@ function Racing() {
                   TOPICS
                 </button>
               </>
+            ) : page === "pit" && !modal ? (
+              <>
+                <h1>Pit Stop</h1>
+                <p>Nice try, racer!</p>
+                <p>
+                  {stars} stars · Best streak {raceStatus.best}
+                </p>
+                <button className="play" onClick={begin}>
+                  TRY AGAIN
+                </button>
+                <button onClick={() => show("home")}>TOPICS</button>
+              </>
             ) : page === "done" && !modal ? (
               <>
                 <small>Round Complete!</small>
@@ -407,6 +529,8 @@ function Racing() {
                 mode={mic}
                 minutes={minutes}
                 choose={chooseMinutes}
+                difficulty={difficulty}
+                setDifficulty={chooseDifficulty}
               />
             ) : modal === "exit" ? (
               <Exit

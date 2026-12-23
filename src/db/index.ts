@@ -58,3 +58,12 @@ export async function weeklyCount() {
     return null;
   }
 }
+
+export async function savedDifficulty(): Promise<"explore" | "challenge"> {
+  try {
+    const row = await (await db).get("settings", "difficulty");
+    return row?.mode === "challenge" ? "challenge" : "explore";
+  } catch {
+    return "explore";
+  }
+}
