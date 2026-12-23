@@ -1,15 +1,15 @@
 export function Gates({
-  picked,
+  highlighted,
   round,
   playing,
   feedback,
   gate,
   choose,
 }: {
-  picked: number;
+  highlighted: number;
   round: number;
   playing: boolean;
-  feedback: string;
+  feedback: boolean;
   gate: { id: string; img: string; en: string }[];
   choose: (i: number) => void;
 }) {
@@ -23,7 +23,7 @@ export function Gates({
     >
       {gate.map((w, i) => (
         <button
-          className={picked >= 0 && picked !== i ? "dim" : ""}
+          className={highlighted < 0 ? undefined : highlighted === i ? "highlighted" : "dim"}
           aria-label={w.en}
           style={
             w.en.length > 4

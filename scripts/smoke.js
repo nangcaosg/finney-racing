@@ -14,7 +14,8 @@ try {
     hasTouch: true,
   });
   page.setDefaultTimeout(10000);
-  page.on("pageerror", console.error);
+  const pageErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error));
   await page.goto("http://localhost:4173");
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
   await page.context().setOffline(true);
@@ -36,9 +37,12 @@ try {
   for (let i = 0; i < 8; i++) {
     const lane = [0, 2, 1][i % 3];
     const target = page.locator(".zones button").nth(lane);
+    const word = await target.textContent();
     await target.tap();
     await page.locator('#track[data-lane="' + lane + '"]').waitFor();
     await page.locator(".ok").waitFor();
+    assert.equal(await page.locator(".gates .highlighted").getAttribute("aria-label"), word);
+    assert.equal(await page.locator(".word-feedback strong").innerText(), word);
     if (i === 0) await shot("turbo");
     await page.locator(".ok").waitFor({ state: "hidden" });
   }
@@ -46,6 +50,9 @@ try {
   await shot("complete");
   await tap("PLAY AGAIN");
   await page.getByText("1/8", { exact: false }).waitFor();
+  await page.locator(".word-feedback").waitFor();
+  assert.equal(await page.locator(".gates .highlighted").getAttribute("aria-label"), await page.locator(".word-feedback strong").innerText());
+  assert.equal(await page.locator(".ok").count(), 0);
   await tap("Ⅱ");
   await tap("TOPICS");
   await tap("Food");
@@ -56,6 +63,7 @@ try {
   assert.equal(await page.locator(".gates button").count(), 3);
   await page.locator(".zones button").first().tap();
   await page.locator('#track[data-lane="0"]').waitFor();
+  assert.deepEqual(pageErrors, []);
   console.log("Offline eight gates, pause, replay, topics, portrait passed");
 } finally {
   await browser.close();

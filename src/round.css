@@ -319,3 +319,27 @@ section output {
     height: 18vh;
   }
 }
+
+.gates button.highlighted {
+  background-color: #fff7ce;
+  outline: 3px solid #feac40;
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+section output.word-feedback {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: 0.55em;
+  max-width: 90%;
+  white-space: normal;
+  text-align: center;
+}
+
+.word-feedback strong {
+  color: #24375b;
+  overflow-wrap: anywhere;
+  font-size: 1.2em;
+}

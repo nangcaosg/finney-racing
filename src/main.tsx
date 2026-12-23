@@ -39,7 +39,7 @@ function Racing() {
     [stars, score] = useState(0),
     [round, next] = useState(0),
     [speed, turbo] = useState(1);
-  const [feedback, say] = useState(""),
+  const [feedback, say] = useState<{ label: string; lane: number; answered: boolean } | null>(null),
     [notice, note] = useState(""),
     [, draw3d] = useState(true);
   const host = useRef<HTMLDivElement>(null),
@@ -76,7 +76,7 @@ function Racing() {
   function begin() {
     next(0);
     score(0);
-    say("");
+    say(null);
     pick(-1);
     shuffle(Math.floor(Math.random() * deck.length));
     scene.current?.steer(1, 1);
@@ -150,7 +150,7 @@ function Racing() {
           : reward((performance.now() - start.current) / 1000);
       scene.current?.steer(lane, r.speed);
       score((s) => s + r.stars);
-      say(r.label + " • " + w.en);
+      say({ label: r.label, lane, answered: i !== null });
       void practice(w.id, w.packId, i !== null);
       void save("race_sessions", {
         id: String(end),
@@ -186,15 +186,13 @@ function Racing() {
   const tap = useRef<(i: number) => void>(() => {});
   useEffect(() => {
     if (!feedback || !playing) return;
-    const audio = new Audio(
-      gate.find((w) => feedback.endsWith("• " + w.en))!.audio,
-    );
+    const audio = new Audio(gate[feedback.lane].audio);
     player.current = audio;
-    if (picked < 0) audio.playbackRate = 0.78;
+    if (!feedback.answered) audio.playbackRate = 0.78;
     if (sound) void audio.play().catch(() => note("Chưa phát được âm thanh"));
     const timer = setTimeout(
       () => {
-        say("");
+        say(null);
         pick(-1);
         if (round === 7) show("done");
         else next((n) => n + 1);
@@ -284,11 +282,11 @@ function Racing() {
           </header>
           <Gates
             playing={playing}
-            feedback={feedback}
+            feedback={!!feedback}
             round={round}
             gate={gate}
             choose={(i) => tap.current(i)}
-            picked={picked}
+            highlighted={feedback?.lane ?? -1}
           />
           <div className="zones">
             {gate.map((w, i) => (
@@ -301,7 +299,12 @@ function Racing() {
               </button>
             ))}
           </div>
-          {(feedback || notice) && <output>{feedback || notice}</output>}
+          {feedback ? (
+            <output className="word-feedback">
+              <span>{feedback.label}</span>
+              <strong lang="en">{gate[feedback.lane].en}</strong>
+            </output>
+          ) : notice && <output>{notice}</output>}
           {speed === 2 && feedback && <Rain />}
         </section>
       )}
@@ -318,7 +321,7 @@ function Racing() {
                 <button onClick={close}>Tiếp tục</button>
                 <button
                   onClick={() => {
-                    say("");
+                    say(null);
                     show("home");
                     close();
                   }}
@@ -344,7 +347,7 @@ function Racing() {
                   deadline(0);
                   show("timer");
                   mic(false);
-                  say("");
+                  say(null);
                   close();
                   void App.exitApp().catch(() => {});
                 }}
@@ -375,7 +378,7 @@ function Racing() {
                     deadline(Date.now() + n * 60000);
                     score(0);
                     next(0);
-                    say("");
+                    say(null);
                     note("");
                     show("intro");
                     void save("settings", { id: "local", minutes: n });
