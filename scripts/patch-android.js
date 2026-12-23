@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'; if(!existsSync('android/variables.gradle')) process.exit(0);
 import { readFileSync, writeFileSync } from "node:fs";
 function patch(path, fn) {
   writeFileSync(path, fn(readFileSync(path, "utf8")));
@@ -29,3 +30,4 @@ patch("android/app/src/main/AndroidManifest.xml", (s) =>
         '<uses-permission android:name="android.permission.RECORD_AUDIO" />\n<uses-feature android:name="android.hardware.microphone" android:required="false" />\n</manifest>',
       ),
 );
+

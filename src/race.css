@@ -1,0 +1,345 @@
+@font-face {
+  font-family: Baloo;
+  src: url(/baloo.woff2);
+  font-weight: 800;
+}
+main {
+  width: 100%;
+  background: url(/park.png) center/100% 100%;
+  isolation: isolate;
+}
+#track canvas,
+section {
+  width: 100%;
+  height: 100%;
+}
+section {
+  pointer-events: none;
+}
+section button {
+  pointer-events: auto;
+}
+.kart {
+  position: absolute;
+  bottom: 7%;
+  width: min(39vw, 68dvh);
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.kart:before {
+  content: "";
+  position: absolute;
+  inset: 73% 15% -3%;
+  background: radial-gradient(ellipse, #75404985, transparent 68%);
+  transform: rotate(-6deg);
+}
+.kart img {
+  position: relative;
+  width: 100%;
+}
+.kart .buddy {
+  position: absolute;
+  width: 21%;
+  left: 96%;
+  top: 21%;
+  filter: drop-shadow(0 0 12px #fffdb5);
+  animation: float 2s ease-in-out infinite alternate;
+}
+[data-lane="2"] .buddy {
+  left: -16%;
+}
+@keyframes float {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: translateY(-14%) rotate(12deg);
+  }
+}
+.kart i {
+  position: absolute;
+  width: 94%;
+  height: 6%;
+  right: 81%;
+  top: 81%;
+  transform-origin: right;
+  transform: rotate(-21deg);
+  background: linear-gradient(#ff9ee4, #fff9ad, #a7fff8, #cab2ff);
+  mask-image: linear-gradient(90deg, transparent, black);
+  filter: blur(2px);
+  opacity: 0.8;
+}
+.kart i + i {
+  right: 65%;
+  top: 89%;
+  transform: rotate(-25deg);
+}
+[data-boost="true"] i {
+  height: 10%;
+  opacity: 1;
+  box-shadow: 0 0 16px white;
+}
+.logo {
+  position: absolute;
+  top: 4%;
+  width: 100%;
+  text-align: center;
+  font: 800 min(4.5vw, 8dvh)/0.76 Baloo;
+  filter: drop-shadow(0 3px 2px #59628c88);
+  transform: rotate(-3deg);
+}
+.logo span {
+  color: #ff939d;
+  paint-order: stroke;
+  -webkit-text-stroke: 0.105em #38476b;
+  text-shadow: 0 0.06em #38476b;
+  filter: drop-shadow(2px 2px white) drop-shadow(-2px -2px white);
+}
+.logo span:nth-child(2) {
+  color: #ffda67;
+}
+.logo span:nth-child(3) {
+  color: #9de086;
+}
+.logo span:nth-child(4) {
+  color: #77d8ed;
+}
+.logo span:nth-child(5) {
+  color: #ffc470;
+}
+.logo div:first-child:after {
+  content: "🏁";
+  font-size: 0.7em;
+  position: absolute;
+}
+header {
+  position: absolute;
+  right: 2%;
+  top: 3%;
+  gap: 1vw;
+  background: none;
+  padding: 0;
+  font: 800 clamp(14px, 1.8vw, 28px) Baloo;
+}
+header b,
+header button {
+  background: #fffcebdf;
+  border: 2px solid white;
+  padding: 0.1em 0.65em;
+  border-radius: 2em;
+  box-shadow: 0 3px 0 #77719944;
+}
+header button:last-child {
+  position: fixed;
+  left: 3%;
+  top: 4%;
+  background: #fff9;
+  font-size: 1.15em;
+}
+.gates {
+  top: 21%;
+  width: 52%;
+  left: 24%;
+  height: 30%;
+  gap: 3%;
+  animation: roll 7s linear forwards;
+}
+@keyframes roll {
+  from {
+    transform: scale(0.94);
+  }
+  to {
+    transform: translateY(3dvh) scale(1.14);
+  }
+}
+.gates button {
+  --rim: #ff9eb4;
+  --ink: #b64f73;
+  --glass: #ffdce7cf;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4% 0 0;
+  margin: 0;
+  border: min(1.25vw, 2.2dvh) solid var(--rim);
+  border-bottom: 0;
+  border-radius: 50% 50% 4% 4% / 48% 48% 3% 3%;
+  background: linear-gradient(var(--glass) 55%, #fff4);
+  box-shadow:
+    inset 0 0 0 3px #fffd,
+    inset 0 0 20px white,
+    0 0 8px white,
+    0 6px 12px var(--rim);
+  color: var(--rim);
+  font: 800 min(3.9vw, 6.9dvh)/0.95 Baloo;
+  text-transform: uppercase;
+  paint-order: stroke;
+  -webkit-text-stroke: 0.06em var(--ink);
+  text-shadow: 0 3px white;
+}
+.gates button:nth-child(2) {
+  --rim: #ffd362;
+  --ink: #a05e23;
+  --glass: #fff0b9ee;
+}
+.gates button:nth-child(3) {
+  --rim: #83def0;
+  --ink: #277295;
+  --glass: #d8faffed;
+}
+.gates img {
+  width: 55%;
+  height: 43%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  margin: 0 0 3%;
+}
+.gates button:active {
+  filter: brightness(1.23);
+}
+.coach {
+  display: none;
+}
+.coach:has(img:not(:last-child)) {
+  display: flex;
+}
+.coach {
+  position: absolute;
+  bottom: 2%;
+  right: 2%;
+  width: auto;
+  padding: 0 1em;
+}
+output {
+  left: 6%;
+  bottom: 4%;
+}
+aside {
+  background: #5a698133;
+  backdrop-filter: blur(6px);
+}
+article {
+  background: #fff9ed;
+  max-width: 520px;
+  overflow: auto;
+}
+@media (orientation: portrait) {
+  main {
+    background-size: auto 100%;
+  }
+  .gates {
+    width: 96%;
+    left: 2%;
+    height: 21%;
+    top: 26%;
+  }
+  .gates button {
+    font-size: 7vw;
+    border-width: 2vw;
+  }
+  @keyframes roll {
+    from {
+      transform: scale(0.88);
+    }
+    to {
+      transform: translateY(3vh);
+    }
+  }
+  .logo {
+    top: 12%;
+    font-size: 10vw;
+  }
+  .kart {
+    width: 61vw;
+    bottom: 18%;
+  }
+  [data-lane="0"] .kart,
+  [data-lane="2"] .kart {
+    width: 54vw;
+  }
+  .coach {
+    bottom: 2%;
+  }
+}
+
+.kart {
+  z-index: 2;
+}
+.kart:after {
+  content: "✦";
+  position: absolute;
+  color: white;
+  left: 97%;
+  top: 23%;
+  font-size: 2vw;
+  text-shadow:
+    6vw 4vw #fffbce,
+    1vw 7vw white,
+    8vw 1vw #fff8be,
+    -23vw 24vw white,
+    -31vw 20vw #ffe69a;
+  animation: twinkle 0.9s infinite alternate;
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.25;
+    transform: translateY(-6px);
+  }
+}
+.gates button {
+  background:
+    linear-gradient(100deg, #fff8, transparent 10% 90%, #fff8),
+    linear-gradient(var(--glass) 55%, #fff4);
+  text-shadow: none;
+}
+.gates button::after {
+  content: "✦";
+  position: absolute;
+  top: 58%;
+  margin-left: -11vw;
+  color: white;
+  font-size: 1.4vw;
+  -webkit-text-stroke: 0;
+  text-shadow: 11vw 1vw white;
+  animation: twinkle 1.5s infinite alternate;
+}
+.coach,
+output,
+aside {
+  z-index: 5;
+}
+@media (orientation: portrait) {
+  .gates button::after {
+    display: none;
+  }
+  .kart {
+    bottom: 21%;
+  }
+  .gates button {
+    padding-top: 10%;
+    font-size: 7vw;
+  }
+  .kart .buddy {
+    left: 85%;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  article {
+    padding: 7px;
+  }
+  article img {
+    height: 17dvh;
+  }
+  article p {
+    margin: 4px auto;
+  }
+  article button {
+    padding: 6px;
+  }
+  .secondary {
+    margin-top: 5px;
+  }
+}

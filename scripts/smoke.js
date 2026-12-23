@@ -10,7 +10,7 @@ const browser = await chromium.launch({
 });
 try {
   const page = await browser.newPage({
-    viewport: { width: 390, height: 844 },
+    viewport: { width: 960, height: 540 },
     hasTouch: true,
   });
   page.setDefaultTimeout(10000);
@@ -22,29 +22,41 @@ try {
   const tap = (name) => page.getByRole("button", { name, exact: true }).tap();
   await tap("10 phút");
   await tap("Bỏ qua");
+
+  const shot = async (name) => {
+    if (process.env.SNAPSHOT) await page.screenshot({ path: name + ".png" });
+  };
+  await shot("topics");
+  await tap("▶ PLAY!");
   await page.locator('#track[data-lane="1"]').waitFor();
-  for (const [word, lane] of [
-    ["apple", 0],
-    ["cake", 2],
-  ]) {
-    const box = await page
-      .getByRole("button", { name: word, exact: true })
-      .boundingBox();
-    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+  await page.waitForTimeout(280);
+  await shot("race");
+  await tap("Ⅱ");
+  await tap("Tiếp tục");
+  for (let i = 0; i < 8; i++) {
+    const lane = [0, 2, 1][i % 3];
+    const target = page.locator(".zones button").nth(lane);
+    await target.tap();
     await page.locator('#track[data-lane="' + lane + '"]').waitFor();
-    assert.ok((await page.locator("output").textContent()) !== "1×");
-    await page.waitForFunction(
-      (w) =>
-        ![...document.querySelectorAll(".gates button")].some(
-          (b) => b.textContent === w,
-        ),
-      word,
-    );
+    await page.locator(".ok").waitFor();
+    if (i === 0) await shot("turbo");
+    await page.locator(".ok").waitFor({ state: "hidden" });
   }
-  console.log("Offline tap passed", await page.locator("header").innerText());
-  assert.match(await page.locator("header").innerText(), /⭐ [2-6]/);
-  if (process.env.SNAPSHOT)
-    await page.screenshot({ path: process.env.SNAPSHOT });
+  await page.getByText("Round Complete!").waitFor();
+  await shot("complete");
+  await tap("PLAY AGAIN");
+  await page.getByText("1/8", { exact: false }).waitFor();
+  await tap("Ⅱ");
+  await tap("TOPICS");
+  await tap("Food");
+  await tap("▶ PLAY!");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(450);
+  await shot("portrait");
+  assert.equal(await page.locator(".gates button").count(), 3);
+  await page.locator(".zones button").first().tap();
+  await page.locator('#track[data-lane="0"]').waitFor();
+  console.log("Offline eight gates, pause, replay, topics, portrait passed");
 } finally {
   await browser.close();
   server.httpServer.close();

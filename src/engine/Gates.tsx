@@ -1,36 +1,46 @@
 export function Gates({
+  picked,
   round,
   playing,
   feedback,
   gate,
   choose,
-  cards = false,
 }: {
+  picked: number;
   round: number;
   playing: boolean;
   feedback: string;
   gate: { id: string; img: string; en: string }[];
   choose: (i: number) => void;
-  cards?: boolean;
 }) {
   return (
     <div
       key={round}
-      className={cards ? "gates" : "gates zones"}
-      style={
-        cards
-          ? { animationPlayState: playing && !feedback ? "running" : "paused" }
-          : undefined
-      }
+      className="gates"
+      style={{
+        animationPlayState: playing && !feedback ? "running" : "paused",
+      }}
     >
       {gate.map((w, i) => (
         <button
+          className={picked >= 0 && picked !== i ? "dim" : ""}
+          aria-label={w.en}
+          style={
+            w.en.length > 4
+              ? {
+                  fontSize:
+                    "min(" +
+                    (matchMedia("(orientation:portrait)").matches ? 39 : 22) /
+                      Math.max(7, ...w.en.split(" ").map((s) => s.length)) +
+                    "vw,4dvh)",
+                }
+              : {}
+          }
           disabled={!!feedback}
           key={w.id}
-          aria-label={w.en}
           onClick={() => choose(i)}
         >
-          {cards && <img alt="" src={w.img} />}
+          <img alt="" src={w.img} />
           {w.en}
         </button>
       ))}

@@ -1,0 +1,321 @@
+main:not([data-page="race"]) #track {
+  display: none;
+}
+nav,
+section header {
+  position: absolute;
+  top: 2%;
+  right: 2%;
+  display: flex;
+  align-items: center;
+  z-index: 4;
+}
+nav button,
+section header button {
+  min-width: 48px;
+  min-height: 48px;
+  font-size: clamp(13px, 1.45vw, 22px);
+  margin: 2px;
+  padding: 5px 10px;
+  background: #fffaf0;
+  box-shadow: 0 4px #52688b42;
+}
+.hero {
+  position: absolute;
+  bottom: 4%;
+  width: 48%;
+  left: 0;
+  filter: drop-shadow(0 12px 8px #65465944);
+}
+.friend {
+  position: absolute;
+  width: 8%;
+  top: 37%;
+  left: 35%;
+  animation: float 1s infinite alternate;
+}
+.topics {
+  position: absolute;
+  right: 4%;
+  top: 27%;
+  width: 51%;
+  padding: 1%;
+  background: #fff8ecdf;
+  border: 4px solid white;
+  border-radius: 32px;
+  text-align: center;
+  box-shadow: 0 10px 24px #78496231;
+}
+.topics h1 {
+  font: 800 min(3vw, 5vh) Baloo;
+}
+.rail {
+  display: flex;
+  overflow: auto;
+  scroll-snap-type: x mandatory;
+  padding: 7px 0;
+}
+.rail button {
+  flex: 0 0 31.33%;
+  margin: 1%;
+  background: white;
+  border: 4px solid #a1dafa;
+  box-shadow: 0 4px #95badc;
+  scroll-snap-align: center;
+  font: 800 min(2vw, 4vh) Baloo;
+  padding: 4px;
+}
+.rail img {
+  width: 100%;
+  height: 22vh;
+  object-fit: contain;
+  border-radius: 18px;
+}
+.rail button[aria-pressed="true"] {
+  background: #fff2bc;
+  border-color: #ffbc38;
+  box-shadow: 0 4px #f49b44;
+}
+.play {
+  background: #49c981;
+  color: white;
+  border: 3px solid white;
+  box-shadow: 0 5px #219764;
+  padding: 0 8%;
+  font: 800 min(4vw, 7vh) Baloo;
+}
+section header {
+  left: 2%;
+  height: 11%;
+  justify-content: space-between;
+}
+section header button:last-child {
+  position: static;
+}
+.progress {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font: 800 min(2vw, 4vh) Baloo;
+  white-space: nowrap;
+  text-shadow: 0 1px white;
+}
+.progress div {
+  width: 24vw;
+  height: 2.8vh;
+  border: 3px solid white;
+  background: linear-gradient(
+      90deg,
+      #fc849e,
+      #ffe074,
+      #7cedbc,
+      #62bdf9,
+      #c694ff
+    )
+    no-repeat #fff9;
+  border-radius: 20px;
+}
+section .ok {
+  background: #76efac;
+}
+.zones {
+  position: absolute;
+  bottom: 0;
+  height: 10%;
+  width: 100%;
+  display: flex;
+  z-index: 4;
+}
+.zones button {
+  background: #fff9;
+  box-shadow: none;
+  border: 2px solid white;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  font: 800 min(2.4vw, 4vh) Baloo;
+  text-transform: uppercase;
+}
+.dim {
+  opacity: 0.55;
+}
+section output {
+  position: absolute;
+  top: 12%;
+  bottom: auto;
+  left: 50%;
+  white-space: nowrap;
+  font-size: clamp(13px, 2vw, 22px);
+  color: #93531d;
+  padding: 3px 14px;
+  background: #fff7ce;
+}
+.rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
+}
+.rain i {
+  position: absolute;
+  top: -8%;
+  animation: fall 1.5s linear forwards;
+}
+@keyframes fall {
+  to {
+    transform: translateY(120vh) rotate(480deg);
+  }
+}
+#track .kart {
+  bottom: 10%;
+  width: min(28vw, 35vh);
+}
+.kart i {
+  transform: rotate(-80deg);
+  right: 67%;
+  top: 88%;
+  height: 12%;
+  width: 64%;
+  opacity: 0;
+}
+.kart i + i {
+  right: 31%;
+  transform: rotate(-100deg);
+}
+[data-boost="true"] .kart i {
+  opacity: 1;
+}
+[data-boost="true"] .buddy {
+  filter: drop-shadow(0 0 15px gold) brightness(1.2);
+}
+.kart .buddy {
+  width: 33%;
+  left: 87%;
+}
+[data-lane="2"] .kart .buddy {
+  left: -22%;
+}
+.gates {
+  animation-duration: 6s;
+  top: 21%;
+  height: 29%;
+}
+.gates button:first-child {
+  --rim: #f29cb0;
+}
+.gates button:nth-child(2) {
+  --rim: #ffd86b;
+}
+.gates button:nth-child(3) {
+  --rim: #7cc6f2;
+}
+@media (max-width: 980px) {
+  nav {
+    top: 1%;
+    right: 1%;
+  }
+  nav button {
+    font-size: 12px;
+    padding: 3px;
+  }
+  .logo {
+    top: 6%;
+  }
+}
+@media (orientation: portrait) {
+  nav {
+    width: 100%;
+    justify-content: center;
+  }
+  .logo {
+    top: 11%;
+  }
+  .hero {
+    width: 66%;
+    bottom: 1%;
+    left: 15%;
+  }
+  .friend {
+    top: 70%;
+    left: 74%;
+    width: 14%;
+  }
+  .topics {
+    width: 94%;
+    right: 3%;
+    top: 27%;
+  }
+  .topics h1 {
+    font-size: 6vw;
+  }
+  .rail img {
+    height: 13vh;
+  }
+  .rail button {
+    font-size: 4vw;
+  }
+  .play {
+    font-size: 7vw;
+  }
+  section header {
+    height: 7%;
+    top: 1%;
+  }
+  .progress {
+    top: 100%;
+    font-size: 4vw;
+  }
+  .progress div {
+    width: 54vw;
+    height: 1.6vh;
+  }
+  .gates {
+    top: 26%;
+    height: 20%;
+  }
+  #track .kart {
+    width: 38vw;
+    bottom: 17%;
+  }
+  section output {
+    top: 17%;
+  }
+  .zones button {
+    font-size: 4vw;
+  }
+}
+.gates button {
+  background-color: #fffc;
+}
+.gates img {
+  height: 50%;
+  width: 62%;
+}
+@media (orientation: portrait) {
+  main[data-page="race"] {
+    background-size: 145% 100%;
+  }
+  .gates button {
+    padding-top: 6%;
+  }
+  .gates img {
+    width: 82%;
+  }
+}
+@media (orientation: landscape) and (max-height: 420px) {
+  section header {
+    top: 1%;
+  }
+  section output {
+    top: 14%;
+    font-size: 12px;
+  }
+  .topics {
+    top: 24%;
+  }
+  .rail img {
+    height: 18vh;
+  }
+}

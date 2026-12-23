@@ -8,9 +8,27 @@ import { save, practice } from "./db";
 import { listen, match } from "./speech";
 import { Mommy, Walkthrough, Parents, Exit, HUD } from "./components";
 import "./style.css";
-const deck = packs.flatMap((p) => p.words.map((w) => ({ ...w, packId: p.id })));
+import "./race.css";
+import "./round.css";
 packs.forEach((p) => void save("word_packs", p));
 void save("vehicles", { id: "coca", unlocked: true });
+function Rain() {
+  return (
+    <div className="rain">
+      {Array.from({ length: 32 }, (_, i) => (
+        <i
+          key={i}
+          style={{
+            left: ((i * 37) % 100) + "%",
+            animationDelay: (i % 9) * 0.09 + "s",
+          }}
+        >
+          ⭐
+        </i>
+      ))}
+    </div>
+  );
+}
 function Racing() {
   const [page, show] = useState("timer"),
     [modal, open] = useState(""),
@@ -23,19 +41,66 @@ function Racing() {
     [speed, turbo] = useState(1);
   const [feedback, say] = useState(""),
     [notice, note] = useState(""),
-    [webgl, draw3d] = useState(true);
+    [, draw3d] = useState(true);
   const host = useRef<HTMLDivElement>(null),
     scene = useRef<ReturnType<typeof createScene> | null>(null),
     locked = useRef(false),
     start = useRef(0);
   const playing = page === "race" && !modal && !hidden;
-  const gate = [0, 1, 2].map((i) => deck[(round * 3 + i) % deck.length]);
+
+  const [topic, select] = useState(3),
+    [sound, setSound] = useState(true),
+    [picked, pick] = useState(-1),
+    [offset, shuffle] = useState(0);
+  const names = [
+    "Food",
+    "Fruit & veg",
+    "Drinks",
+    "Animals",
+    "Family",
+    "Colors",
+    "Home",
+    "Nature",
+    "Body",
+    "Clothes",
+    "Travel",
+    "Play",
+    "Numbers",
+    "School",
+    "My day",
+    "People",
+    "Words",
+  ];
+  const pack = packs[topic];
+  const deck = pack.words.map((w) => ({ ...w, packId: pack.id }));
+  function begin() {
+    next(0);
+    score(0);
+    say("");
+    pick(-1);
+    shuffle(Math.floor(Math.random() * deck.length));
+    scene.current?.steer(1, 1);
+    show("race");
+  }
+  const toggle = () => (voice ? mic(false) : open("mic"));
+  const player = useRef<HTMLAudioElement | null>(null);
+  useEffect(() => {
+    if (player.current) player.current.muted = !sound;
+  }, [sound]);
+  const audioButton = (
+    <button aria-label="Âm thanh" onClick={() => setSound(!sound)}>
+      {sound ? "🔊" : "🔇"}
+    </button>
+  );
+  const gate = [0, 1, 2].map(
+    (i) => deck[(round * 3 + i + offset) % deck.length],
+  );
   useEffect(() => {
     try {
       scene.current = createScene(host.current!, turbo);
     } catch {
       draw3d(false);
-      note("Chế độ thẻ • Thiết bị thiếu WebGL");
+      note("Chạm vào thẻ để chơi");
     }
     const visibility = () => hide(document.hidden);
     document.addEventListener("visibilitychange", visibility);
@@ -64,9 +129,7 @@ function Racing() {
     const id = setInterval(tick, 250);
     return () => clearInterval(id);
   }, [end]);
-  useEffect(() => {
-    scene.current?.setGates?.(gate);
-  }, [round]);
+
   useEffect(() => {
     scene.current?.pause(!playing);
   }, [playing]);
@@ -78,11 +141,12 @@ function Racing() {
     function choose(i: number | null) {
       if (locked.current || Date.now() >= end) return;
       locked.current = true;
+      pick(i ?? -1);
       const lane = i ?? 1,
         w = gate[lane];
       const r =
         i === null
-          ? { speed: 0.55, stars: 0, label: "Cùng đọc nhé" }
+          ? { speed: 0.8, stars: 0, label: "Cùng đọc nhé" }
           : reward((performance.now() - start.current) / 1000);
       scene.current?.steer(lane, r.speed);
       score((s) => s + r.stars);
@@ -98,7 +162,7 @@ function Racing() {
       });
     }
     tap.current = choose;
-    const timer = setTimeout(() => choose(null), 7000);
+    const timer = setTimeout(() => choose(null), 6000);
     const stop = voice
       ? listen(
           (s, final) => {
@@ -125,11 +189,18 @@ function Racing() {
     const audio = new Audio(
       gate.find((w) => feedback.endsWith("• " + w.en))!.audio,
     );
-    void audio.play().catch(() => note("Chưa phát được âm thanh"));
-    const timer = setTimeout(() => {
-      say("");
-      next((n) => n + 1);
-    }, 2100);
+    player.current = audio;
+    if (picked < 0) audio.playbackRate = 0.78;
+    if (sound) void audio.play().catch(() => note("Chưa phát được âm thanh"));
+    const timer = setTimeout(
+      () => {
+        say("");
+        pick(-1);
+        if (round === 7) show("done");
+        else next((n) => n + 1);
+      },
+      speed === 2 ? 1800 : 2100,
+    );
     return () => {
       audio.pause();
       clearTimeout(timer);
@@ -137,38 +208,134 @@ function Racing() {
   }, [feedback, playing]);
   const close = () => open("");
   return (
-    <main>
+    <main data-page={page}>
       <div ref={host} id="track" />
+      {page === "home" && (
+        <div inert={!!modal}>
+          <div className="logo">
+            {["FINNEY", "RACING"].map((row) => (
+              <div key={row}>
+                {[...row].map((c, i) => (
+                  <span key={i}>{c}</span>
+                ))}
+              </div>
+            ))}
+          </div>
+          <nav>
+            {audioButton}
+            <button onClick={toggle}>{voice ? "🎙 MIC" : "☝ TAP"}</button>
+            <button onClick={() => open("parents")}>🔒 Parents</button>
+          </nav>
+          <img className="hero" src="/car.png" />
+          <img className="friend" src="/buddy.svg" />
+          <div className="topics">
+            <h1>SELECT A TOPIC</h1>
+            <div
+              className="rail"
+              ref={(el) => {
+                if (el && !el.dataset.ready) {
+                  el.dataset.ready = "1";
+                  el.scrollLeft = ((topic - 1) * el.clientWidth) / 3;
+                }
+              }}
+            >
+              {packs.map((p, i) => (
+                <button
+                  key={i}
+                  aria-pressed={i === topic}
+                  onClick={(e) => {
+                    select(i);
+                    e.currentTarget.scrollIntoView({
+                      behavior: "smooth",
+                      inline: "center",
+                      block: "nearest",
+                    });
+                  }}
+                >
+                  <img src={p.words[0].img} />
+                  {names[i]}
+                </button>
+              ))}
+            </div>
+            <button className="play" onClick={begin}>
+              ▶ PLAY!
+            </button>
+          </div>
+        </div>
+      )}
       {page === "race" && (
         <section inert={!!modal}>
-          <HUD
-            stars={stars}
-            left={left}
-            voice={voice}
-            toggle={() => (voice ? mic(false) : open("mic"))}
-            home={() => open("exit")}
-          />
-          <div className="coach">
-            <img src="/finney/finney_idle.webp" />
-            {feedback ||
-              notice ||
-              (voice ? "Đọc một từ nhé!" : "Chạm để chọn làn!")}
-          </div>
+          <header>
+            <button className={picked >= 0 ? "ok" : ""} onClick={toggle}>
+              {picked >= 0
+                ? gate[picked].en.toUpperCase() + " ✓"
+                : voice
+                  ? "🎙 ▂▄▆█▆▄▂ → TAP"
+                  : "☝ TAP → MIC"}
+            </button>
+            <div className="progress">
+              <div style={{ backgroundSize: (round + 1) * 12.5 + "% 100%" }} />
+              {round + 1}/8 🏁　⭐ {stars}
+            </div>
+            <div>
+              <button onClick={() => open("pause")}>Ⅱ</button>
+              {audioButton}
+            </div>
+          </header>
           <Gates
-            round={round}
             playing={playing}
             feedback={feedback}
+            round={round}
             gate={gate}
             choose={(i) => tap.current(i)}
-            cards={!webgl}
+            picked={picked}
           />
-          <output>{speed}×</output>
+          <div className="zones">
+            {gate.map((w, i) => (
+              <button
+                key={w.id}
+                disabled={!!feedback}
+                onClick={() => tap.current(i)}
+              >
+                {w.en}
+              </button>
+            ))}
+          </div>
+          {(feedback || notice) && <output>{feedback || notice}</output>}
+          {speed === 2 && feedback && <Rain />}
         </section>
       )}
-      {(modal || page !== "race") && (
+      {page === "done" && <Rain />}
+      {(modal || !["race", "home"].includes(page)) && (
         <aside>
           <article role="dialog" aria-modal="true">
-            {modal === "parents" ? (
+            {modal === "pause" ? (
+              <>
+                <h1>Tạm dừng</h1>
+                <p>
+                  {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}
+                </p>
+                <button onClick={close}>Tiếp tục</button>
+                <button
+                  onClick={() => {
+                    say("");
+                    show("home");
+                    close();
+                  }}
+                >
+                  TOPICS
+                </button>
+              </>
+            ) : page === "done" && !modal ? (
+              <>
+                <h1>Round Complete!</h1>
+                <p>🏆 {stars} ⭐</p>
+                <button className="play" onClick={begin}>
+                  PLAY AGAIN
+                </button>
+                <button onClick={() => show("home")}>TOPICS</button>
+              </>
+            ) : modal === "parents" ? (
               <Parents close={close} />
             ) : modal === "exit" ? (
               <Exit
@@ -221,7 +388,7 @@ function Racing() {
                 </div>
               </>
             ) : page === "intro" ? (
-              <Walkthrough play={() => show("race")} />
+              <Walkthrough play={() => show("home")} />
             ) : (
               <>
                 <h1>Đến giờ nghỉ mắt!</h1>

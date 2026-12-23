@@ -88,29 +88,16 @@ export function HUD({
   home: () => void;
 }) {
   return (
-    <header className="hud">
-      <button className="pill icon" onClick={home} aria-label="Tạm dừng">
-        Ⅱ
-      </button>
-      <b key={stars} className="pill stars">
-        ⭐ {stars}
+    <header className="flex items-center justify-between px-3">
+      <button onClick={home}>Ⅱ</button>
+      <b>⭐ {stars}</b>
+      <b>
+        {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}
       </b>
-      <b className="pill clock">
-        ⏱ {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}
-      </b>
-      <button
-        className={"pill mic" + (voice ? " on" : "")}
-        onClick={toggle}
-        aria-pressed={voice}
-      >
-        <span className="wave" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-          <i />
-        </span>
-        {voice ? "Mic" : "Chạm"}
+      <button onClick={toggle}>
+        {voice ? "🎙 Mic" : "☝ Chạm"}
       </button>
     </header>
   );
 }
+
