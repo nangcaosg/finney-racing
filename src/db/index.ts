@@ -44,3 +44,17 @@ export async function practice(id: string, packId: string, hit: boolean) {
     await tx.done;
   } catch {}
 }
+
+export async function weeklyCount() {
+  try {
+    return await (
+      await db
+    ).countFromIndex(
+      "word_mastery",
+      "lastSeenAt",
+      IDBKeyRange.bound(Date.now() - 7 * 86400000, Date.now()),
+    );
+  } catch {
+    return null;
+  }
+}

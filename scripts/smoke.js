@@ -26,6 +26,14 @@ try {
   page.setDefaultTimeout(10000);
   const pageErrors = [];
   page.on("pageerror", (error) => pageErrors.push(error));
+  await page.addInitScript(() => {
+    window.musicNotes = 0;
+    const start = OscillatorNode.prototype.start;
+    OscillatorNode.prototype.start = function (...args) {
+      window.musicNotes++;
+      return start.apply(this, args);
+    };
+  });
   assert.equal((await page.request.get("http://localhost:4173/index.html", { maxRedirects: 0 })).status(), 307);
   await page.goto("http://localhost:4173");
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
@@ -34,6 +42,7 @@ try {
   const tap = (name) => page.getByRole("button", { name, exact: true }).tap();
   await tap("10 phút");
   await tap("Bỏ qua");
+  await page.waitForFunction(() => window.musicNotes > 1);
 
   const shot = async (name) => {
     if (process.env.SNAPSHOT) await page.screenshot({ path: name + ".png" });
@@ -46,6 +55,7 @@ try {
   await tap("Ⅱ");
   await tap("Tiếp tục");
   for (let i = 0; i < 8; i++) {
+    await page.locator(".gates").waitFor();
     const lane = [0, 2, 1][i % 3];
     const target = page.locator(".zones button").nth(lane);
     const word = await target.textContent();
@@ -56,6 +66,18 @@ try {
     assert.equal(await page.locator(".word-feedback strong").innerText(), word);
     if (i === 0) await shot("turbo");
     await page.locator(".ok").waitFor({ state: "hidden" });
+    if (i < 7) {
+      await page.locator(".free").waitFor();
+      if (i === 1)
+        await page
+          .locator(".free button")
+          .nth((lane + 1) % 3)
+          .tap();
+      if (i === 0) {
+        await page.waitForTimeout(850);
+        await shot("collectibles");
+      }
+    }
   }
   await page.getByText("Round Complete!").waitFor();
   await shot("complete");
@@ -75,7 +97,7 @@ try {
   await page.locator(".zones button").first().tap();
   await page.locator('#track[data-lane="0"]').waitFor();
   assert.deepEqual(pageErrors, []);
-  console.log("Offline eight gates, pause, replay, topics, portrait passed");
+  console.log("Offline music, eight gates, pause, replay, topics, portrait passed");
 } finally {
   await browser.close();
   server.httpServer.close();

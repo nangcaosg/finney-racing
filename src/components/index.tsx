@@ -1,12 +1,17 @@
-import { useState } from "react";
-export function Mommy({ start }: { start: (n: number) => void }) {
+export function Mommy({
+  start,
+  minutes,
+}: {
+  minutes: number;
+  start: (n: number) => void;
+}) {
   return (
     <>
       <img src="/finney/mommy_portrait.webp" />
       <h1>Finney Racing</h1>
       <p>Mẹ Cáo nhờ ba mẹ chọn giờ nghỉ mắt cho bé nhé!</p>
       {[10, 15, 30].map((n) => (
-        <button key={n} onClick={() => start(n)}>
+        <button aria-pressed={minutes === n} key={n} onClick={() => start(n)}>
           {n} phút
         </button>
       ))}
@@ -24,44 +29,6 @@ export function Walkthrough({ play }: { play: () => void }) {
       </p>
       <button onClick={play}>Bắt đầu</button>
       <button onClick={play}>Bỏ qua</button>
-    </>
-  );
-}
-export function Parents({ close }: { close: () => void }) {
-  const [[a, b]] = useState(() => [
-    13 + Math.floor(Math.random() * 30),
-    8 + Math.floor(Math.random() * 12),
-  ]);
-  const [ok, set] = useState(false);
-  return (
-    <>
-      {ok ? (
-        <>
-          <h1>Dành cho ba mẹ</h1>
-          <p>CocaLingo đồng hành cùng ba mẹ dạy bé song ngữ.</p>
-          <a href="mailto:nangcaosg@gmail.com">Góp ý qua email</a>
-        </>
-      ) : (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            set(Number(new FormData(e.currentTarget).get("answer")) === a + b);
-          }}
-        >
-          <label>
-            Ba mẹ ơi, {a} + {b} ={" "}
-            <input
-              required
-              autoComplete="off"
-              name="answer"
-              inputMode="numeric"
-              className="w-16 border rounded"
-            />
-          </label>
-          <button>Mở</button>
-        </form>
-      )}
-      <button onClick={close}>Quay lại</button>
     </>
   );
 }
@@ -94,10 +61,7 @@ export function HUD({
       <b>
         {Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}
       </b>
-      <button onClick={toggle}>
-        {voice ? "🎙 Mic" : "☝ Chạm"}
-      </button>
+      <button onClick={toggle}>{voice ? "🎙 Mic" : "☝ Chạm"}</button>
     </header>
   );
 }
-

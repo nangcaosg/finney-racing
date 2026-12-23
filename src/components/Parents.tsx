@@ -1,0 +1,138 @@
+import { useEffect, useState } from "react";
+import { weeklyCount } from "../db";
+type Props = {
+  close: () => void;
+  voice: boolean;
+  mode: (v: boolean) => void;
+  minutes: number;
+  choose: (n: number) => void;
+};
+export function Parents(p: Props) {
+  const [[a, b]] = useState(() => [
+    7 + Math.floor(Math.random() * 7),
+    4 + Math.floor(Math.random() * 6),
+  ]);
+  const [answer, set] = useState(""),
+    [error, wrong] = useState(false),
+    [ok, unlock] = useState(false);
+  if (ok) return <Hub {...p} />;
+  function key(k: string) {
+    if (k === "✓") {
+      if (Number(answer) === a + b) unlock(true);
+      else {
+        wrong(true);
+        set("");
+      }
+      return;
+    }
+    wrong(false);
+    set(k === "⌫" ? answer.slice(0, -1) : (answer + k).slice(0, 2));
+  }
+  return (
+    <div className="lockbox">
+      <div>
+        <img src="/finney/mommy_portrait.webp" />
+        <h1>Dành cho ba mẹ</h1>
+        <p>Ba mẹ giải phép tính để mở cài đặt nhé.</p>
+        <button onClick={p.close}>Quay lại</button>
+      </div>
+      <div>
+        <div className="sum">
+          {a} + {b} = {answer || "?"}
+        </div>
+        <div className="keypad">
+          {[..."123456789⌫0✓"].map((k) => (
+            <button key={k} onClick={() => key(k)}>
+              {k}
+            </button>
+          ))}
+        </div>
+        <small role="status">
+          {error ? "Chưa đúng, thử lại nhé!" : "Nhấn ✓ để xác nhận"}
+        </small>
+      </div>
+    </div>
+  );
+}
+function Hub({ close, voice, mode, minutes, choose }: Props) {
+  const [count, set] = useState<number | null>(null),
+    [info, toggle] = useState(false),
+    [consent, explain] = useState(false);
+  useEffect(() => {
+    void weeklyCount().then(set);
+  }, []);
+  return (
+    <div className="hub">
+      <div className="hubtop">
+        <h1>Parent Hub</h1>
+        <button onClick={close}>Đóng ×</button>
+      </div>
+      <div className="hubgrid">
+        <div>
+          <h2>Giờ nghỉ mắt</h2>
+          <p>Áp dụng từ đầu phiên chơi.</p>
+          {[10, 15, 30].map((n) => (
+            <button
+              aria-pressed={minutes === n}
+              key={n}
+              onClick={() => choose(n)}
+            >
+              {n} phút
+            </button>
+          ))}
+          <h2>Điều khiển</h2>
+          <button
+            aria-pressed={!voice}
+            onClick={() => {
+              mode(false);
+              explain(false);
+            }}
+          >
+            ☝ Chạm
+          </button>
+          <button aria-pressed={voice} onClick={() => explain(true)}>
+            🎙 Giọng nói
+          </button>
+          {consent && (
+            <div>
+              <p>
+                Mic chỉ nhận từ tiếng Anh trên máy. Game không lưu hay gửi giọng
+                nói. Nếu thiếu nhận diện ngoại tuyến, bé dùng chạm.
+              </p>
+              <button
+                onClick={() => {
+                  mode(true);
+                  explain(false);
+                }}
+              >
+                Bật mic
+              </button>
+            </div>
+          )}
+        </div>
+        <div>
+          <div className="weekly">
+            <b>{count ?? "–"}</b> Weekly Words
+            <p>Từ khác nhau đã luyện trong 7 ngày qua</p>
+          </div>
+          <div className="promo">
+            <img src="/finney/mommy_portrait.webp" />
+            <h2>CocaLingo</h2>
+            <small>Bilingual Parenting Companion</small>
+            <br />
+            <button onClick={() => toggle(!info)}>
+              {info ? "Thu gọn" : "Khám phá"}
+            </button>
+            {info && (
+              <p>
+                Trợ lý song ngữ cho ba mẹ. Sau khi đua, hãy cùng bé tìm một đồ
+                vật vừa học và gọi tên bằng cả tiếng Việt và tiếng Anh.
+              </p>
+            )}
+          </div>
+          <a href="mailto:nangcaosg@gmail.com">Góp ý qua email</a>
+        </div>
+      </div>
+    </div>
+  );
+}

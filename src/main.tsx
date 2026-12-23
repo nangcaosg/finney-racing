@@ -1,3 +1,5 @@
+import { soundEngine } from "./audio/soundEngine";
+import "./juice.css";
 import { Gates } from "./engine/Gates";
 import { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
@@ -6,30 +8,26 @@ import { createScene, reward } from "./engine";
 import { packs } from "./data/topics";
 import { save, practice } from "./db";
 import { listen, match } from "./speech";
-import { Mommy, Walkthrough, Parents, Exit, HUD } from "./components";
+import { Mommy, Walkthrough, Exit } from "./components";
 import "./style.css";
 import "./race.css";
 import "./round.css";
 packs.forEach((p) => void save("word_packs", p));
 void save("vehicles", { id: "coca", unlocked: true });
-function Rain() {
-  return (
-    <div className="rain">
-      {Array.from({ length: 32 }, (_, i) => (
-        <i
-          key={i}
-          style={{
-            left: ((i * 37) % 100) + "%",
-            animationDelay: (i % 9) * 0.09 + "s",
-          }}
-        >
-          ⭐
-        </i>
-      ))}
-    </div>
-  );
-}
+import { Parents } from "./components/Parents";
+import { Victory } from "./components/Victory";
+import "./finish.css";
 function Racing() {
+  const [minutes, setMinutes] = useState(15);
+  const sessionStart = useRef(0);
+  function chooseMinutes(n: number) {
+    setMinutes(n);
+    if (sessionStart.current && end) deadline(sessionStart.current + n * 60000);
+    void save("settings", { id: "local", minutes: n });
+  }
+  const [music] = useState(soundEngine);
+  const [between, segment] = useState(false);
+  const earned = useRef(0);
   const [page, show] = useState("timer"),
     [modal, open] = useState(""),
     [voice, mic] = useState(false),
@@ -74,6 +72,9 @@ function Racing() {
   const pack = packs[topic];
   const deck = pack.words.map((w) => ({ ...w, packId: pack.id }));
   function begin() {
+    scene.current?.fx.clear();
+    segment(false);
+    earned.current = 0;
     next(0);
     score(0);
     say(null);
@@ -87,6 +88,12 @@ function Racing() {
   useEffect(() => {
     if (player.current) player.current.muted = !sound;
   }, [sound]);
+  useEffect(() => {
+    music.set(sound, hidden || !!modal || page === "rest" || page === "timer");
+  }, [sound, hidden, modal, page]);
+  useEffect(() => {
+    if (page === "done") music.effect("win");
+  }, [page]);
   const audioButton = (
     <button aria-label="Âm thanh" onClick={() => setSound(!sound)}>
       {sound ? "🔊" : "🔇"}
@@ -97,7 +104,10 @@ function Racing() {
   );
   useEffect(() => {
     try {
-      scene.current = createScene(host.current!, turbo);
+      scene.current = createScene(host.current!, turbo, music, (n) => {
+        earned.current += n;
+        score(earned.current);
+      });
     } catch {
       draw3d(false);
       note("Chạm vào thẻ để chơi");
@@ -109,6 +119,7 @@ function Racing() {
     );
     return () => {
       scene.current?.dispose();
+      music.dispose();
       document.removeEventListener("visibilitychange", visibility);
       void back.then((h) => h.remove());
     };
@@ -134,7 +145,7 @@ function Racing() {
     scene.current?.pause(!playing);
   }, [playing]);
   useEffect(() => {
-    if (!playing || feedback) return;
+    if (!playing || feedback || between) return;
     locked.current = false;
     start.current = performance.now();
     scene.current?.steer(Number(host.current?.dataset.lane ?? 1), 1);
@@ -149,14 +160,16 @@ function Racing() {
           ? { speed: 0.8, stars: 0, label: "Cùng đọc nhé" }
           : reward((performance.now() - start.current) / 1000);
       scene.current?.steer(lane, r.speed);
-      score((s) => s + r.stars);
+      if (i !== null) scene.current?.fx.match(lane, r.speed);
+      earned.current += r.stars;
+      score(earned.current);
       say({ label: r.label, lane, answered: i !== null });
       void practice(w.id, w.packId, i !== null);
       void save("race_sessions", {
         id: String(end),
         createdAt: Date.now(),
         packId: w.packId,
-        stars: stars + r.stars,
+        stars: earned.current,
         controlMode: voice ? "voice" : "tap",
         rounds: round + 1,
       });
@@ -175,6 +188,7 @@ function Racing() {
               note("Mic chưa sẵn sàng • Chạm thẻ nhé!");
             }
           },
+          (active) => music.duck("mic", active),
         )
       : undefined;
     return () => {
@@ -182,12 +196,17 @@ function Racing() {
       stop?.();
       tap.current = () => {};
     };
-  }, [round, playing, voice, feedback]);
+  }, [round, playing, voice, feedback, between]);
   const tap = useRef<(i: number) => void>(() => {});
   useEffect(() => {
     if (!feedback || !playing) return;
     const audio = new Audio(gate[feedback.lane].audio);
     player.current = audio;
+    audio.onplay = () => music.duck("word", true);
+    audio.onended =
+      audio.onpause =
+      audio.onerror =
+        () => music.duck("word", false);
     if (!feedback.answered) audio.playbackRate = 0.78;
     if (sound) void audio.play().catch(() => note("Chưa phát được âm thanh"));
     const timer = setTimeout(
@@ -195,18 +214,42 @@ function Racing() {
         say(null);
         pick(-1);
         if (round === 7) show("done");
-        else next((n) => n + 1);
+        else if (scene.current) {
+          const lane = picked < 0 ? 1 : picked;
+          segment(true);
+          scene.current.steer(lane, 1);
+          scene.current.fx.start(round, lane, () => {
+            void save("race_sessions", {
+              id: String(end),
+              createdAt: Date.now(),
+              packId: pack.id,
+              stars: earned.current,
+              controlMode: voice ? "voice" : "tap",
+              rounds: round + 1,
+            });
+            segment(false);
+            next(round + 1);
+          });
+        } else next(round + 1);
       },
       speed === 2 ? 1800 : 2100,
     );
     return () => {
+      audio.onplay = audio.onended = audio.onpause = audio.onerror = null;
       audio.pause();
+      music.duck("word", false);
+      player.current = null;
       clearTimeout(timer);
     };
   }, [feedback, playing]);
   const close = () => open("");
   return (
-    <main data-page={page}>
+    <main
+      data-page={page}
+      onPointerDownCapture={music.unlock}
+      onKeyDownCapture={music.unlock}
+      onClickCapture={music.unlock}
+    >
       <div ref={host} id="track" />
       {page === "home" && (
         <div inert={!!modal}>
@@ -224,7 +267,7 @@ function Racing() {
             <button onClick={toggle}>{voice ? "🎙 MIC" : "☝ TAP"}</button>
             <button onClick={() => open("parents")}>🔒 Parents</button>
           </nav>
-          <img className="hero" src="/car.png" />
+          <img className="hero" src="/wave.png" />
           <img className="friend" src="/buddy.svg" />
           <div className="topics">
             <h1>SELECT A TOPIC</h1>
@@ -280,22 +323,26 @@ function Racing() {
               {audioButton}
             </div>
           </header>
-          <Gates
-            playing={playing}
-            feedback={!!feedback}
-            round={round}
-            gate={gate}
-            choose={(i) => tap.current(i)}
-            highlighted={feedback?.lane ?? -1}
-          />
-          <div className="zones">
+          {!between && (
+            <Gates
+              playing={playing}
+              feedback={!!feedback}
+              round={round}
+              gate={gate}
+              choose={(i) => tap.current(i)}
+              highlighted={feedback?.lane ?? -1}
+            />
+          )}
+          <div className={between ? "zones free" : "zones"}>
             {gate.map((w, i) => (
               <button
                 key={w.id}
                 disabled={!!feedback}
-                onClick={() => tap.current(i)}
+                onClick={() =>
+                  between ? scene.current?.steer(i, 1) : tap.current(i)
+                }
               >
-                {w.en}
+                {between ? ["←", "↑", "→"][i] : w.en}
               </button>
             ))}
           </div>
@@ -305,13 +352,22 @@ function Racing() {
               <strong lang="en">{gate[feedback.lane].en}</strong>
             </output>
           ) : notice && <output>{notice}</output>}
-          {speed === 2 && feedback && <Rain />}
         </section>
       )}
-      {page === "done" && <Rain />}
+      {page === "done" && <Victory />}
       {(modal || !["race", "home"].includes(page)) && (
         <aside>
-          <article role="dialog" aria-modal="true">
+          <article
+            className={
+              modal === "parents"
+                ? "adult"
+                : !modal && page === "done"
+                  ? "trophy"
+                  : ""
+            }
+            role="dialog"
+            aria-modal="true"
+          >
             {modal === "pause" ? (
               <>
                 <h1>Tạm dừng</h1>
@@ -331,15 +387,27 @@ function Racing() {
               </>
             ) : page === "done" && !modal ? (
               <>
-                <h1>Round Complete!</h1>
-                <p>🏆 {stars} ⭐</p>
+                <small>Round Complete!</small>
+                <h1>GREAT JOB!</h1>
+                <div className="trio" aria-hidden="true">
+                  <b>★</b>
+                  <b>★</b>
+                  <b>★</b>
+                </div>
+                <p>+{stars} ⭐</p>
                 <button className="play" onClick={begin}>
                   PLAY AGAIN
                 </button>
                 <button onClick={() => show("home")}>TOPICS</button>
               </>
             ) : modal === "parents" ? (
-              <Parents close={close} />
+              <Parents
+                close={close}
+                voice={voice}
+                mode={mic}
+                minutes={minutes}
+                choose={chooseMinutes}
+              />
             ) : modal === "exit" ? (
               <Exit
                 close={close}
@@ -374,8 +442,11 @@ function Racing() {
             ) : page === "timer" ? (
               <>
                 <Mommy
+                  minutes={minutes}
                   start={(n) => {
-                    deadline(Date.now() + n * 60000);
+                    sessionStart.current = Date.now();
+                    setMinutes(n);
+                    deadline(sessionStart.current + n * 60000);
                     score(0);
                     next(0);
                     say(null);

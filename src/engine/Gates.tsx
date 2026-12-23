@@ -16,9 +16,9 @@ export function Gates({
   return (
     <div
       key={round}
-      className="gates"
+      className={feedback ? "gates passing" : "gates"}
       style={{
-        animationPlayState: playing && !feedback ? "running" : "paused",
+        animationPlayState: playing ? "running" : "paused",
       }}
     >
       {gate.map((w, i) => (

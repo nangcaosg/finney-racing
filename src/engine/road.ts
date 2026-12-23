@@ -1,3 +1,4 @@
+import { starPool } from "./collectibles";
 import * as T from "three";
 export function road(canvas: HTMLCanvasElement) {
   const renderer = new T.WebGLRenderer({
@@ -58,7 +59,9 @@ export function road(canvas: HTMLCanvasElement) {
     camera.updateProjectionMatrix();
   });
   observer.observe(canvas);
+  const stars = starPool();
   return {
+    stars,
     step(dt: number, speed: number) {
       camera.fov = T.MathUtils.damp(
         camera.fov,
@@ -72,11 +75,13 @@ export function road(canvas: HTMLCanvasElement) {
         if (mesh.position.z > 9) mesh.position.z -= 72;
       }
       renderer.render(scene, camera);
+      stars.draw(renderer);
     },
     dispose() {
       observer.disconnect();
       geometry.dispose();
       materials.forEach((m) => m.dispose());
+      stars.dispose();
       renderer.dispose();
     },
   };

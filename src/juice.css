@@ -1,0 +1,146 @@
+#track .fx,
+#track .puffCloud,
+#track .rainbowGift,
+#track .gold {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}
+.fx {
+  font-size: min(5vw, 5vh);
+}
+.popup {
+  font: 800 clamp(20px, 4vh, 42px) Baloo;
+  color: white;
+  text-shadow:
+    0 3px #7b491c,
+    0 0 5px #ae641b;
+  white-space: nowrap;
+}
+.bubble,
+.dust {
+  width: 3vh;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 25%,
+    white 6%,
+    #fff2 19%,
+    #89e3f67a 50%,
+    #ffcbe4
+  );
+  border: 2px solid white;
+}
+.dust {
+  background: #fff9;
+  border: none;
+  filter: blur(3px);
+}
+.puffCloud,
+.gold {
+  font: 9vh/1 system-ui;
+  color: #fff;
+  filter: drop-shadow(0 0.5vh 0.2vh #95abe2);
+}
+.puffCloud:after {
+  content: "•ᴗ•";
+  font: bold 1.6vh system-ui;
+  color: #665893;
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+}
+.rainbowGift {
+  font-size: 5vh;
+  background: conic-gradient(#ffc1e3, #ffe473, #9afcbf, #8fe1ff, #ffc1e3);
+  border: 3px solid white;
+  border-radius: 50%;
+  padding: 1vh;
+  box-shadow: 0 0 22px gold;
+}
+.speedlines {
+  display: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+[data-fast="true"] .speedlines {
+  display: block;
+}
+.speedlines:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(#fff8 0deg, transparent 0.7deg 7deg);
+  mask-image: radial-gradient(ellipse, transparent 52%, black 90%);
+  animation: rush 0.64s linear infinite;
+}
+@keyframes rush {
+  from {
+    transform: scale(0.9);
+    opacity: 0.16;
+  }
+  to {
+    transform: scale(1.22);
+    opacity: 0.8;
+  }
+}
+#track[data-fast="true"] .kart i {
+  background: linear-gradient(
+    #ff86cb,
+    #ffcc7d,
+    #fff798,
+    #81ffc7,
+    #96e5ff,
+    #ca91ff
+  );
+  box-shadow: 0 0 10px white;
+  animation: ribbon 0.26s infinite alternate;
+}
+@keyframes ribbon {
+  to {
+    scale: 1.1 0.77;
+    filter: brightness(1.23);
+  }
+}
+[data-page="done"] .rain i {
+  animation-iteration-count: infinite;
+  animation-duration: 3s;
+}
+[data-page="done"] .rain i:nth-child(even) {
+  animation-duration: 2.3s;
+}
+[data-page="done"] .rain {
+  z-index: 4;
+}
+section .passing {
+  pointer-events: none;
+  animation: past 0.65s forwards;
+}
+.passing button {
+  pointer-events: none;
+}
+@keyframes past {
+  to {
+    transform: scale(1.85) translateY(30%);
+    opacity: 0;
+  }
+}
+#track[data-paused="true"] * {
+  animation-play-state: paused !important;
+}
+.zones.free button {
+  font-size: min(7vw, 5vh);
+  background: #fff9;
+}
+@media (prefers-reduced-motion: reduce) {
+  .speedlines,
+  .rain {
+    visibility: hidden;
+  }
+  .passing {
+    opacity: 0;
+  }
+}

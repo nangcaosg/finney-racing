@@ -1,0 +1,265 @@
+main[data-page="done"] aside:has(.trophy) {
+  background: none;
+  backdrop-filter: none;
+  justify-items: end;
+  padding-right: 5%;
+}
+.finishScene,
+.finishScene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.finishScene canvas {
+  z-index: 2;
+}
+.arch {
+  position: absolute;
+  top: 9%;
+  left: 6%;
+  width: 43%;
+  height: 64%;
+  border: 2.8vw solid #ffb695;
+  border-bottom: none;
+  border-radius: 6vw 6vw 0 0;
+  background: linear-gradient(#fff5, transparent);
+  box-shadow: inset 0 6px #fff8;
+}
+.arch b {
+  position: absolute;
+  left: 4%;
+  width: 92%;
+  top: -10%;
+  border-radius: 3vw;
+  color: white;
+  font: 800 5vw/1.2 Baloo;
+  text-align: center;
+  background: linear-gradient(#fc889e, #eb547d);
+  box-shadow:
+    0 5px #bf4367,
+    0 0 0 5px #fff9;
+  text-shadow: 0 4px #bf4367;
+}
+.arch i {
+  position: absolute;
+  top: 19%;
+  left: -11%;
+  width: 14%;
+  aspect-ratio: 0.82;
+  background: radial-gradient(circle at 35% 25%, white, #91e7ff 18%, #64a4fa);
+  border-radius: 50%;
+  box-shadow:
+    2vw -4vh #ffe074,
+    -2vw -3vh #ffaaad;
+  animation: float 2s infinite alternate;
+}
+.arch i:last-child {
+  left: 96%;
+}
+.champ {
+  position: absolute;
+  width: 49%;
+  height: 63%;
+  object-fit: contain;
+  bottom: 5%;
+  left: 3%;
+  filter: drop-shadow(0 1.7vh 1vh #63365155);
+}
+.winnerStar {
+  position: absolute;
+  left: 40%;
+  top: 27%;
+  width: 8%;
+  filter: drop-shadow(0 0 12px gold);
+  animation: float 1.2s infinite alternate;
+}
+.trophy {
+  width: 43vw;
+  max-width: none;
+  padding: 4vh 1vw;
+  background: #fffaecf7;
+}
+.trophy h1 {
+  color: #384b91;
+  font: 800 5.6vw/1 Baloo;
+  letter-spacing: -0.04em;
+}
+.trio {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  margin: 3vh auto 1vh;
+  height: 13vh;
+}
+.trio b {
+  font: 900 min(8vw, 14vh)/1 system-ui;
+  color: #ffdf45;
+  -webkit-text-stroke: 2px #f9a72d;
+  filter: drop-shadow(0 4px #df813d);
+  transform: rotate(-12deg);
+}
+.trio b:nth-child(2) {
+  transform: translateY(-15%) scale(1.2);
+}
+.trio b:last-child {
+  transform: rotate(12deg);
+}
+.trophy p {
+  font: 800 min(4vw, 7vh)/1 Baloo;
+  margin: 3vh auto;
+}
+.trophy button {
+  display: block;
+  width: 84%;
+  margin: 2vh auto;
+  padding: 0.6vh;
+  font: 800 min(2.8vw, 5vh) Baloo;
+}
+.trophy button:last-child {
+  background: #a8d8ff;
+  box-shadow: 0 4px #679bce;
+}
+.adult {
+  max-width: 790px;
+  width: 94%;
+  padding: clamp(10px, 2vw, 26px);
+  font-size: 16px;
+}
+.adult p {
+  font: 500 14px/1.4 system-ui;
+  margin: 6px auto;
+}
+.lockbox,
+.hubgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 14px;
+}
+.lockbox img {
+  height: min(25vh, 160px);
+  width: auto;
+}
+.sum {
+  font: 800 34px Baloo;
+  color: #445795;
+}
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 300px;
+  margin: 0 auto 8px;
+}
+.keypad button {
+  font-size: 21px;
+  padding: 6px;
+  background: #fff;
+  box-shadow: 0 3px #c6d5ef;
+}
+.keypad button:last-child,
+.hub button[aria-pressed="true"],
+article > button[aria-pressed="true"] {
+  background: #5fd9ac;
+  box-shadow: 0 4px #41ac89;
+}
+.hubtop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hub h2 {
+  font-size: 19px;
+  margin-top: 10px;
+}
+.hub button {
+  font-size: 15px;
+  padding: 10px;
+  background: #e1edff;
+  box-shadow: 0 3px #b5c6e1;
+}
+.hub .promo,
+.weekly {
+  background: #ffebc4;
+  padding: 9px;
+  border-radius: 22px;
+  margin-top: 9px;
+}
+.hub .promo {
+  background: #ffdfeb;
+  display: flow-root;
+}
+.promo img {
+  float: left;
+  width: 30%;
+  height: 110px;
+}
+.promo button {
+  background: white;
+}
+.weekly b {
+  font: 800 30px Baloo;
+}
+.hub a {
+  margin-top: 10px;
+  font-size: 14px;
+}
+@media (orientation: portrait) {
+  main[data-page="done"] aside:has(.trophy) {
+    place-items: end center;
+    padding: 0 0 4vh;
+  }
+  .trophy {
+    width: 87vw;
+    padding: 2vh;
+  }
+  .trophy h1 {
+    font-size: 9vw;
+  }
+  .trio {
+    height: 7vh;
+  }
+  .trio b {
+    font-size: 14vw;
+  }
+  .trophy p {
+    font-size: 6vw;
+    margin: 2vh auto;
+  }
+  .trophy button {
+    font-size: 5vw;
+    margin: 1vh auto;
+  }
+  .arch {
+    left: 15%;
+    width: 70%;
+    top: 5%;
+    height: 30%;
+  }
+  .arch b {
+    font-size: 9vw;
+  }
+  .champ {
+    left: 11%;
+    width: 78%;
+    height: 32%;
+    bottom: 54%;
+  }
+  .winnerStar {
+    top: 13%;
+    left: 70%;
+    width: 14%;
+  }
+  .lockbox,
+  .hubgrid {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .lockbox img {
+    height: 12vh;
+  }
+  .adult h1 {
+    font-size: 24px;
+  }
+}

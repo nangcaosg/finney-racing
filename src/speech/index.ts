@@ -32,6 +32,7 @@ interface Recognition {
       ArrayLike<{ transcript: string }> & { isFinal: boolean }
     >;
   }) => void;
+  onstart: () => void;
   onerror: () => void;
   onend: () => void;
 }
@@ -39,6 +40,7 @@ type Constructor = new () => Recognition;
 export function listen(
   result: (s: string, final: boolean) => void,
   fallback: () => void,
+  listening: (active: boolean) => void = () => {},
 ) {
   const env = window as Window & {
     SpeechRecognition?: Constructor;
@@ -50,6 +52,7 @@ export function listen(
   const fail = () => {
     if (active) {
       active = false;
+      listening(false);
       fallback();
     }
   };
@@ -66,12 +69,16 @@ export function listen(
       if (active && a?.[0]) result(a[0].transcript, a.isFinal);
     };
     r.onerror = r.onend = fail;
+    r.onstart = () => {
+      if (active) listening(true);
+    };
     r.start();
   } catch {
     fail();
   }
   return () => {
     active = false;
+    listening(false);
     r?.abort();
   };
 }
