@@ -4,7 +4,9 @@ import { weeklyCount } from "../db";
 type Props = {
   close: () => void;
   voice: boolean;
-  mode: (v: boolean) => void;
+  mode: (v: boolean) => Promise<boolean>;
+  micMessage: string;
+  micBusy: boolean;
   minutes: number;
   choose: (n: number) => void;
   difficulty: Difficulty;
@@ -60,6 +62,8 @@ export function Parents(p: Props) {
 function Hub({
   close,
   voice,
+  micMessage,
+  micBusy,
   mode,
   minutes,
   choose,
@@ -111,13 +115,14 @@ function Hub({
                 nói. Nếu thiếu nhận diện ngoại tuyến, bé dùng chạm.
               </p>
               <button
-                onClick={() => {
-                  mode(true);
-                  explain(false);
+                disabled={micBusy}
+                onClick={async () => {
+                  if (await mode(true)) explain(false);
                 }}
               >
-                Bật mic
+                {micBusy ? "Đang chuẩn bị tiếng Anh…" : "Bật mic"}
               </button>
+              {micMessage && <p role="status">{micMessage}</p>}
             </div>
           )}
         </div>

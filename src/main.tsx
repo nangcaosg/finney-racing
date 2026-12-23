@@ -10,7 +10,7 @@ import type { RaceStatus } from "./engine/juice";
 import "./challenge.css";
 import { packs } from "./data/topics";
 import { save, practice, savedDifficulty } from "./db";
-import { listen, match } from "./speech";
+import { listen, match, prepareMic } from "./speech";
 import { Mommy, Walkthrough, Exit } from "./components";
 import "./style.css";
 import "./race.css";
@@ -118,7 +118,37 @@ function Racing() {
     scene.current?.steer(1, 1);
     show("race");
   }
-  const toggle = () => (voice ? mic(false) : open("mic"));
+  const [micMessage, micNote] = useState("");
+  const [micBusy, setMicBusy] = useState(false);
+  const micRequest = useRef(0);
+  async function setVoice(on: boolean) {
+    const request = ++micRequest.current;
+    micNote("");
+    if (!on) {
+      setMicBusy(false);
+      mic(false);
+      return true;
+    }
+    setMicBusy(true);
+    const message = await prepareMic();
+    if (request !== micRequest.current || Date.now() >= (end || Infinity))
+      return false;
+    setMicBusy(false);
+    if (message) {
+      micNote(message);
+      return false;
+    }
+    note("");
+    mic(true);
+    return true;
+  }
+  function toggle() {
+    if (voice) void setVoice(false);
+    else {
+      micNote("");
+      open("mic");
+    }
+  }
   const player = useRef<HTMLAudioElement | null>(null);
   useEffect(() => {
     if (player.current) player.current.muted = !sound;
@@ -181,7 +211,7 @@ function Racing() {
       if (!t) {
         show("rest");
         open("");
-        mic(false);
+        void setVoice(false);
         deadline(0);
       }
     }
@@ -245,10 +275,10 @@ function Racing() {
             const lane = match(s, gate);
             if (lane !== null || final) choose(lane);
           },
-          () => {
+          (message) => {
             if (!locked.current) {
-              mic(false);
-              note("Mic chưa sẵn sàng • Chạm thẻ nhé!");
+              void setVoice(false);
+              note(message);
             }
           },
           (active) => music.duck("mic", active),
@@ -318,7 +348,12 @@ function Racing() {
       bestStreak: raceStatus.best,
     });
   }, [page]);
-  const close = () => open("");
+  const close = () => {
+    micRequest.current++;
+    setMicBusy(false);
+    micNote("");
+    open("");
+  };
   return (
     <main
       data-page={page}
@@ -526,7 +561,9 @@ function Racing() {
               <Parents
                 close={close}
                 voice={voice}
-                mode={mic}
+                mode={setVoice}
+                micMessage={micMessage}
+                micBusy={micBusy}
                 minutes={minutes}
                 choose={chooseMinutes}
                 difficulty={difficulty}
@@ -538,7 +575,7 @@ function Racing() {
                 exit={() => {
                   deadline(0);
                   show("timer");
-                  mic(false);
+                  void setVoice(false);
                   say(null);
                   close();
                   void App.exitApp().catch(() => {});
@@ -553,15 +590,15 @@ function Racing() {
                   tuyến, bé có thể chạm thẻ.
                 </p>
                 <button
-                  onClick={() => {
-                    note("");
-                    mic(true);
-                    close();
+                  disabled={micBusy}
+                  onClick={async () => {
+                    if (await setVoice(true)) close();
                   }}
                 >
-                  Bật mic
+                  {micBusy ? "Đang chuẩn bị tiếng Anh…" : "Bật mic"}
                 </button>
                 <button onClick={close}>Dùng chạm</button>
+                {micMessage && <p role="status">{micMessage}</p>}
               </>
             ) : page === "timer" ? (
               <>

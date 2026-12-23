@@ -33,32 +33,73 @@ interface Recognition {
     >;
   }) => void;
   onstart: () => void;
-  onerror: () => void;
+  onerror: (event: { error: string }) => void;
   onend: () => void;
 }
-type Constructor = new () => Recognition;
-export function listen(
-  result: (s: string, final: boolean) => void,
-  fallback: () => void,
-  listening: (active: boolean) => void = () => {},
-) {
+const localEnglish = { langs: ["en-US"], processLocally: true };
+type Availability =
+  "available" | "downloadable" | "downloading" | "unavailable";
+type Constructor = {
+  new (): Recognition;
+  available?(options: typeof localEnglish): Promise<Availability>;
+  install?(options: typeof localEnglish): Promise<boolean>;
+};
+
+function localRecognizer() {
   const env = window as Window & {
     SpeechRecognition?: Constructor;
     webkitSpeechRecognition?: Constructor;
   };
-  const C = env.SpeechRecognition ?? env.webkitSpeechRecognition;
+  for (const C of [env.SpeechRecognition, env.webkitSpeechRecognition]) {
+    if (!C) continue;
+    try {
+      const instance = new C();
+      if ("processLocally" in instance) return { C, instance };
+    } catch {
+      // Some embedded browsers expose the API without implementing it.
+    }
+  }
+}
+
+export async function prepareMic(): Promise<string | null> {
+  const recognizer = localRecognizer();
+  if (!recognizer)
+    return "Trình duyệt này chưa hỗ trợ nhận giọng nói trên máy. Hãy mở game bằng Chrome bản mới hoặc dùng Chạm.";
+  try {
+    const { C } = recognizer;
+    if (!C.available) return null;
+    const status = await C.available(localEnglish);
+    if (status === "available") return null;
+    if (status === "downloading")
+      return "Chrome đang tải gói tiếng Anh. Đợi tải xong rồi bấm Bật mic lại nhé.";
+    if (status === "downloadable" && (await C.install?.(localEnglish)))
+      return null;
+    if (status === "unavailable")
+      return "Thiết bị này chưa hỗ trợ gói tiếng Anh ngoại tuyến. Bé có thể dùng Chạm.";
+    return "Chưa tải được gói tiếng Anh. Hãy kết nối mạng rồi bấm Bật mic lại.";
+  } catch {
+    return "Trình duyệt chặn tải gói tiếng Anh. Hãy mở link trực tiếp trong Chrome rồi thử lại.";
+  }
+}
+
+export function listen(
+  result: (s: string, final: boolean) => void,
+  fallback: (message: string) => void,
+  listening: (active: boolean) => void = () => {},
+) {
+  const recognizer = localRecognizer();
   let active = true,
     r: Recognition | undefined;
-  const fail = () => {
+  const fail = (message: string) => {
     if (active) {
       active = false;
       listening(false);
-      fallback();
+      fallback(message);
     }
   };
   try {
-    if (!C) throw Error();
-    r = new C();
+    if (!recognizer) throw Error();
+    r = recognizer.instance;
     if (!("processLocally" in r)) throw Error();
     r.processLocally = true;
     if (!r.processLocally) throw Error();
@@ -68,13 +109,27 @@ export function listen(
       const a = e.results[0];
       if (active && a?.[0]) result(a[0].transcript, a.isFinal);
     };
-    r.onerror = r.onend = fail;
+    r.onend = () => {
+      if (active) listening(false);
+    };
+    r.onerror = ({ error }) => {
+      if (error === "no-speech" || error === "aborted") return;
+      const message =
+        error === "not-allowed" || error === "service-not-allowed"
+          ? "Mic bị chặn. Hãy cho phép Finney Racing dùng mic trong cài đặt trang."
+          : error === "language-not-supported"
+            ? "Gói tiếng Anh chưa sẵn sàng. Hãy bấm Bật mic để thử tải lại."
+            : error === "audio-capture"
+              ? "Không tìm thấy mic đang hoạt động. Hãy kiểm tra mic của thiết bị."
+              : "Chưa khởi động được mic. Bé có thể chạm thẻ để chơi.";
+      fail(message);
+    };
     r.onstart = () => {
       if (active) listening(true);
     };
     r.start();
   } catch {
-    fail();
+    fail("Trình duyệt chưa khởi động được nhận giọng nói trên máy.");
   }
   return () => {
     active = false;
