@@ -1,8 +1,7 @@
 import { FamilyPanels } from "./FamilyPanels";
 import type { AgeLevel } from "../data/topics";
 import type { Difficulty } from "../engine/rules";
-import { useEffect, useState } from "react";
-import { weeklyCount } from "../db";
+import { useState } from "react";
 type Props = {
   close: () => void;
   age: AgeLevel | null;
@@ -76,12 +75,8 @@ function Hub({
   difficulty,
   setDifficulty,
 }: Props) {
-  const [count, set] = useState<number | null>(null),
-    [info, toggle] = useState(false),
+  const [info, toggle] = useState(false),
     [consent, explain] = useState(false);
-  useEffect(() => {
-    void weeklyCount().then(set);
-  }, []);
   return (
     <div className="hub">
       <div className="hubtop">
@@ -151,10 +146,6 @@ function Hub({
               ? "Ages 2–4 · Gentle bumps, no early end."
               : "Ages 5–8 · Three hearts and word forks."}
           </p>
-          <div className="weekly">
-            <b>{count ?? "–"}</b> Weekly Words
-            <p>Từ khác nhau đã luyện trong 7 ngày qua</p>
-          </div>
           <FamilyPanels age={age} chooseAge={chooseAge} />
           <div className="promo">
             <img src="/finney/mommy_portrait.webp" />

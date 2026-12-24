@@ -38,8 +38,7 @@ export function FamilyPanels({
   );
   const review = (data?.words ?? [])
     .filter((word) => allowed.has(word.id) && word.accuracy < 1)
-    .sort((a, b) => a.accuracy - b.accuracy || b.lastSeenAt - a.lastSeenAt)
-    .slice(0, 6);
+    .sort((a, b) => a.accuracy - b.accuracy || b.lastSeenAt - a.lastSeenAt);
   const days = Array.from({ length: 7 }, (_, i) => {
     const start = new Date();
     start.setHours(0, 0, 0, 0);
@@ -54,6 +53,12 @@ export function FamilyPanels({
     };
   });
   const max = Math.max(1, ...days.map((day) => day.count));
+  const weekStart = new Date();
+  weekStart.setHours(0, 0, 0, 0);
+  weekStart.setDate(weekStart.getDate() - 6);
+  const practiced = data?.words.filter(
+    (word) => word.lastSeenAt >= +weekStart,
+  ).length;
 
   async function exportData() {
     try {
@@ -101,43 +106,64 @@ export function FamilyPanels({
           </button>
         ))}
       </div>
-      <div className="family-panel">
-        <h2>Hoạt động 7 ngày</h2>
-        <p>
-          {days.reduce((total, day) => total + day.count, 0)} lượt đua đã lưu
-        </p>
+      <div
+        role="region"
+        className="family-panel vocabulary-stats"
+        aria-label="Thống kê từ vựng"
+      >
+        <h2>Thống kê từ vựng</h2>
+        <div className="vocabulary-metrics">
+          <div>
+            <strong>{practiced ?? "–"}</strong>
+            <span>Từ đã luyện trong 7 ngày</span>
+          </div>
+          <div>
+            <strong>{data ? review.length : "–"}</strong>
+            <span>Từ cần ôn theo độ tuổi</span>
+          </div>
+        </div>
+        <h3>Lượt đua trong 7 ngày</h3>
         <ul className="activity-bars" aria-label="Số lượt đua theo ngày">
           {days.map((day, i) => (
             <li key={i}>
-              <b>{day.count}</b>
+              <b>{data ? day.count : "–"}</b>
               <span
                 aria-hidden="true"
-                style={{ height: 4 + (day.count / max) * 34 }}
+                style={
+                  {
+                    "--bar-fill": (day.count / max) * 100 + "%",
+                  } as React.CSSProperties
+                }
               />
-              {day.name}
+              <small>{day.name}</small>
             </li>
           ))}
         </ul>
+        <h3>Từ cần ôn</h3>
+        {data &&
+          (review.length === 0 ? (
+            <p>Chưa có từ cần ôn trong nhóm tuổi này.</p>
+          ) : (
+            <ul className="review-words">
+              {review.slice(0, 6).map((entry) => {
+                const word = wordsById.get(entry.id);
+                return (
+                  word && (
+                    <li key={word.id}>
+                      <img src={word.img} alt="" loading="lazy" />
+                      <span>
+                        <strong lang="en">{word.en}</strong>
+                        <small>{word.vi}</small>
+                      </span>
+                      <b>{Math.round(entry.accuracy * 100)}% đúng</b>
+                    </li>
+                  )
+                );
+              })}
+            </ul>
+          ))}
+        {review.length > 6 && <p>Hiện 6 từ có tỷ lệ đúng thấp nhất.</p>}
       </div>
-      <details className="family-panel">
-        <summary>Từ cần ôn</summary>
-        {review.length === 0 ? (
-          <p>Chưa có từ cần ôn trong nhóm tuổi này.</p>
-        ) : (
-          <ul>
-            {review.map((entry) => {
-              const word = wordsById.get(entry.id);
-              return (
-                word && (
-                  <li key={word.id}>
-                    <strong lang="en">{word.en}</strong> · {word.vi}
-                  </li>
-                )
-              );
-            })}
-          </ul>
-        )}
-      </details>
       <details className="family-panel">
         <summary>Xem tất cả chủ đề</summary>
         <ul>

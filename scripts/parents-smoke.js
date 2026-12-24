@@ -15,7 +15,7 @@ const n=(await p.locator('.sum').innerText()).match(/\d+/g).reduce((s,v)=>s+Numb
 for(const digit of String(n))await tap(digit)
 await tap('✓')
 await tap('30 phút')
-await p.getByText('Weekly Words',{exact:false}).first().waitFor()
+await p.getByText('Thống kê từ vựng',{exact:false}).first().waitFor()
 await p.screenshot({path:'parents.png'})
 await tap('Giọng nói').catch(()=>p.getByText('Giọng nói',{exact:false}).click())
 await tap('Bật mic')

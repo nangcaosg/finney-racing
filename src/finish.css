@@ -304,3 +304,88 @@ article > button[aria-pressed="true"] {
   background: #6dbf9e;
   border-radius: 4px;
 }
+
+.family-panel.vocabulary-stats {
+  border-radius: 20px;
+  border-color: #ddd1f2;
+  padding: 0.9rem;
+  background: linear-gradient(#f5efff, #fff 11rem);
+  text-align: left;
+}
+.vocabulary-stats h3 {
+  font-size: 0.88rem;
+  margin-top: 0.95rem;
+}
+.vocabulary-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+}
+.vocabulary-metrics > div {
+  background: #fff;
+  border: 1px solid #e7dbf6;
+  border-radius: 14px;
+  padding: 0.45rem 0.65rem;
+}
+.vocabulary-metrics strong {
+  display: block;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  color: #63439b;
+}
+.vocabulary-metrics span {
+  display: block;
+  font-size: 0.73rem;
+  line-height: 1.35;
+}
+.vocabulary-stats .activity-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-top: 0.4rem;
+}
+.vocabulary-stats .activity-bars li {
+  gap: 0.18rem;
+}
+.vocabulary-stats .activity-bars span {
+  width: min(75%, 1.5rem);
+  height: 3.1rem;
+  border-radius: 7px;
+  background: linear-gradient(
+    to top,
+    #65b398 var(--bar-fill),
+    #e5f2ed var(--bar-fill)
+  );
+}
+.vocabulary-stats .activity-bars small {
+  white-space: nowrap;
+}
+.review-words {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+.review-words li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem;
+  background: #fff8e9;
+  border-radius: 9px;
+}
+.review-words li img {
+  width: 2.25rem;
+  height: 2.25rem;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #fff;
+}
+.review-words small {
+  display: block;
+}
+.review-words li > b {
+  color: #765019;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
